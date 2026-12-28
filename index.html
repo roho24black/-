@@ -167,9 +167,23 @@ details{border-bottom:1px solid var(--line);margin-bottom:20px}details[open]{pad
 .round-line{position:relative;display:grid;align-items:center;padding:0 46px;min-height:44px}
 .round-line .sound{position:absolute;right:0}
 @media(max-width:850px){.round-line{margin-bottom:4px}.round-line+.scoreboard{margin-top:0}}
+.game-menu{position:absolute;left:0;display:grid;place-items:center;width:44px;height:44px;background:white;border:1px solid var(--line);border-radius:50%}
+.break-panel{width:min(90vw,390px);background:white;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center;overflow-wrap:anywhere}
+dialog::backdrop{background:#10183385}
+.break-panel h2{font-size:25px;letter-spacing:-.04em}
+.break-panel p{font-size:15px;color:var(--muted);margin:10px 0}
+.break-panel .btn{width:100%;margin-top:10px}
+.break-panel .primary{background:var(--accent);color:white}
+.break-panel .end{color:#af2344;border-color:transparent}
+.break-panel .confirm{background:#af2344;color:white}
+.break-panel .break-score{font-size:42px;font-weight:650;letter-spacing:-.04em;line-height:1.25}
+.break-home{margin:auto}
+.break-home .owl{display:block;width:110px;margin:0 auto 18px}
+.break-panel .save-error{color:#af2344}
 </style></head>
 <body>
 <div id="app"></div>
+<dialog id="break-dialog" class="break-panel" aria-labelledby="break-title"></dialog>
 
 <template id="tpl-owl">
 <svg class="owl" viewBox="0 0 480 320" aria-hidden="true" fill="#141c33">
@@ -2655,6 +2669,7 @@ function freshState(){
     bonusSecondsUsed:null,
     blitz:null,
     undoSnapshot:null,
+    suspended:false, resumeClock:false, endedEarly:false, seenIds:[],
   };
 }
 
@@ -2667,21 +2682,27 @@ function safeLoad(){
     const saved = JSON.parse(raw);
     if(saved && typeof saved === 'object'){
       state = Object.assign(freshState(), saved);
-      // никогда не восстанавливаем игру "в процессе" с активным таймером - только пройденный прогресс
-      if(state.phase === 'round'){
-        // безопасно вернуть на экран настройки, чтобы не тащить сломанный таймер между сессиями
-        const timerPhasesOnLoad = ['timerRunning','timerPaused','bonusMinute','bonusMinutePaused','blitzTimerRunning','blitzTimerPaused'];
-        if(timerPhasesOnLoad.indexOf(state.roundPhase) !== -1){
-          state.roundPhase = state.blitz ? 'blitz-question' : 'question';
+      if(state.phase==='round' && state.roundPhase.endsWith('Paused')){
+        const clock=state.savedClock;
+        if(clock && Number.isFinite(clock.remainingMs) && clock.durationMs>0){
+          timerState.remainingMs=clock.remainingMs;
+          timerState.durationMs=clock.durationMs;
+        }else{
+          state.roundPhase=state.blitz?'blitz-question':'question';
         }
+      }else if(['timerRunning','bonusMinute','blitzTimerRunning'].includes(state.roundPhase)){
+        state.roundPhase=state.blitz?'blitz-question':'question';
       }
     }
   }catch(e){ /* localStorage недоступен - остаёмся на in-memory состоянии */ }
 }
 function safeSave(){
   try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }catch(e){ /* best-effort, игнорируем */ }
+    const savedClock=state.roundPhase?.endsWith('Paused')
+      ? {remainingMs:timerState.remainingMs,durationMs:timerState.durationMs} : null;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({...state,savedClock}));
+    return true;
+  }catch(e){ return false; }
 }
 
 /* =========================================================================
@@ -2845,6 +2866,10 @@ function drawGame(){
     }
   }
 
+  state.endedEarly=false;
+  state.suspended=false;
+  state.resumeClock=false;
+  state.seenIds=[];
   state.questions = questions;
   state.allDrawnQuestionIds = drawn.map(q => q.id);
   state.currentIndex = 0;
@@ -2905,7 +2930,7 @@ function chooseLanding(){
   return options[Math.floor(Math.random()*options.length)];
 }
 
-let spinLock = false;
+let spinLock = false, finishSpin = null;
 function onSpinClick(){
   if(spinLock) return;
   spinLock = true;
@@ -2916,6 +2941,7 @@ function onSpinClick(){
   const arrow = document.getElementById('wheel-arrow');
   let fallback;
   const onEnd = () => {
+    finishSpin=null;
     clearTimeout(fallback);
     arrow?.removeEventListener('transitionend', onEnd);
     spinLock = false;
@@ -2935,6 +2961,7 @@ function onSpinClick(){
     safeSave();
     render();
   };
+  finishSpin=onEnd;
   fallback = setTimeout(onEnd,2600);
   if(arrow) arrow.addEventListener('transitionend', onEnd, {once:true});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) onEnd();
@@ -3288,7 +3315,7 @@ function render(){
   const app = document.getElementById('app');
   let html = '';
   if(state.phase === 'setup') html = renderSetup();
-  else if(state.phase === 'round') html = renderRound();
+  else if(state.phase === 'round') html = state.suspended ? renderBreak() : renderRound();
   else html = renderSummary();
   const lastKey = app.querySelector('.reader')?.dataset.key;
   app.innerHTML = html;
@@ -3297,7 +3324,7 @@ function render(){
   attachEvents();
   const timerPhases = ['timerRunning','timerPaused','bonusMinute','bonusMinutePaused','blitzTimerRunning','blitzTimerPaused'];
   const pausedPhases = ['timerPaused','bonusMinutePaused','blitzTimerPaused'];
-  if(state.phase === 'round' && timerPhases.indexOf(state.roundPhase) !== -1){
+  if(state.phase === 'round' && !state.suspended && timerPhases.indexOf(state.roundPhase) !== -1){
     // восстановление визуального состояния таймера при перерисовке во время хода
     const isPaused = pausedPhases.indexOf(state.roundPhase) !== -1;
     const remaining = isPaused ? timerState.remainingMs : undefined;
@@ -3331,7 +3358,8 @@ function renderSetup(){
 
 function renderScoreboard(){
   return `
-  <div class="round-line">${soundButton()}<div class="round-counter">Раунд ${state.currentIndex+1} из ${state.questions.length}${state.teamName ? ' · ' + esc(state.teamName) : ''}${state.captain ? ' · капитан ' + esc(state.captain) : ''}</div></div>
+  <div class="round-line"><button id="game-menu" class="game-menu" aria-label="Прервать игру" title="Прервать игру" aria-haspopup="dialog">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>${soundButton()}<div class="round-counter">Раунд ${state.currentIndex+1} из ${state.questions.length}${state.teamName ? ' · ' + esc(state.teamName) : ''}${state.captain ? ' · капитан ' + esc(state.captain) : ''}</div></div>
   <div class="scoreboard">
     <div class="score-side experts"><div class="label">Знатоки</div><div class="num">${state.scoreExperts}</div></div>
     <div class="score-mid">:</div>
@@ -3484,6 +3512,7 @@ function renderRound(){
   function reader(){
     const blitz = rp.startsWith('blitz');
     const item = blitz ? q._blitzQuestions[state.blitz.qIndex] : q;
+    if(!state.seenIds.includes(item.id)) state.seenIds.push(item.id);
     const timer = ['timerRunning','timerPaused','bonusMinute','bonusMinutePaused','blitzTimerRunning','blitzTimerPaused'].includes(rp);
     const meta = blitz ? '' : 'Сектор '+q._playNumber+' · '+esc(q._sender.name)+' · '+(q._kind==='internet'?'Интернет':esc(q._city))+(isZeroDiscussionRound()?' · без обсуждения':'');
     return renderReader(item,meta,timer,rp==='answer'||rp==='blitz-answer');
@@ -3608,6 +3637,82 @@ function renderRound(){
   </div>`;
 }
 
+function breakScore(){
+  const time=state.roundPhase.endsWith('Paused') ? ' · Осталось '+Math.ceil(timerState.remainingMs/1000)+' сек' : '';
+  return `<p>${esc(state.teamName||'Знатоки')} · Раунд ${state.currentIndex+1}${time}</p>
+    <div class="break-score">${state.scoreExperts} : ${state.scoreViewers}</div>`;
+}
+function renderBreak(){
+  return `<main class="break-panel break-home">${owlSVG()}
+    <h2>Игра отложена</h2>${breakScore()}
+    <p>Игра сохранена в этом браузере.</p>
+    <button class="btn primary" id="resume-game">Продолжить игру</button>
+    <button class="btn end" id="end-game">Завершить игру</button>
+  </main>`;
+}
+function openGameMenu(){
+  const dialog=document.getElementById('break-dialog');
+  if(finishSpin) finishSpin();
+  const running=timerState.running;
+  if(running) pauseTimer();
+  function cancel(){
+    dialog.close();
+    if(running) resumeTimer();
+  }
+  dialog.oncancel=e=>{e.preventDefault();cancel();};
+  function confirmEnd(){
+    dialog.innerHTML=`<h2 id="break-title">Завершить игру?</h2>${breakScore()}
+      <p>Сохраним текущий счёт. Продолжить эту игру уже не получится.</p>
+      <button class="btn" id="cancel-end">Отмена</button>
+      <button class="btn confirm" id="confirm-end">Завершить игру</button>`;
+    dialog.querySelector('#cancel-end').onclick=cancel;
+    dialog.querySelector('#confirm-end').onclick=()=>{
+      dialog.close();
+      state.endedEarly=!isGameOver() || state.roundPhase!=='scored';
+      state.suspended=false;
+      state.resumeClock=false;
+      state.undoSnapshot=null;
+      const ids=state.endedEarly ? state.seenIds : state.allDrawnQuestionIds;
+      state.playedQuestionIds=[...new Set([...state.playedQuestionIds,...ids])];
+      state.phase='summary';
+      state.roundPhase='intro';
+      safeSave();
+      render();
+    };
+    dialog.querySelector('#cancel-end').focus();
+  }
+  if(state.suspended) confirmEnd();
+  else{
+    dialog.innerHTML=`<h2 id="break-title">Перерыв</h2>${breakScore()}
+      <p>Можно закрыть игру и вернуться к этому раунду позже.</p>
+      <button class="btn primary" id="return-game">Вернуться к игре</button>
+      <button class="btn" id="save-game">Сохранить и выйти</button>
+      <button class="btn end" id="end-game">Завершить игру</button>
+      <p class="save-error" role="alert" hidden>Не удалось сохранить игру. Оставьте страницу открытой.</p>`;
+    dialog.querySelector('#return-game').onclick=cancel;
+    dialog.querySelector('#end-game').onclick=confirmEnd;
+    dialog.querySelector('#save-game').onclick=()=>{
+      state.suspended=true;
+      state.resumeClock=running;
+      if(!safeSave()){
+        state.suspended=state.resumeClock=false;
+        dialog.querySelector('.save-error').hidden=false;
+        return;
+      }
+      dialog.close();
+      render();
+    };
+  }
+  dialog.showModal();
+}
+function continueGame(){
+  const restart=state.resumeClock && state.roundPhase.endsWith('Paused');
+  state.suspended=state.resumeClock=false;
+  safeSave();
+  if(restart){ensureAudio();resumeTimer();}
+  else render();
+}
+
 function renderSummary(){
   const winner = state.scoreExperts > state.scoreViewers ? 'Знатоки' : (state.scoreViewers > state.scoreExperts ? 'Телезрители' : 'Ничья');
   const rows = state.results.map((r,i) => `
@@ -3620,12 +3725,12 @@ function renderSummary(){
   <div class="wrap">
     <header class="top">${owlSVG()}<h1>Что? Где? Когда?</h1></header>
     <div class="card final-score">
-      <div class="muted" style="margin-bottom:6px;">Игра окончена</div>
+      <div class="muted" style="margin-bottom:6px;">${state.endedEarly?'Игра завершена досрочно':'Игра окончена'}</div>
       <div class="big">${state.scoreExperts} : ${state.scoreViewers}</div>
-      <div class="who">Победили: ${winner}</div>
+      <div class="who">${state.endedEarly?'Завершено раундов: '+state.results.length:winner==='Ничья'?winner:'Победили: '+winner}</div>
     </div>
     <div class="card" style="margin-top:14px;">
-      <h2 class="section-title">Все вопросы игры</h2>
+      <h2 class="section-title">${rows?'Сыгранные раунды':'Нет завершённых раундов'}</h2>
       <div class="result-list">${rows}</div>
     </div>
     <div class="action-bar">
@@ -3646,6 +3751,12 @@ function once(id, fn){
   });
 }
 function attachEvents(){
+  const menu=document.getElementById('game-menu');
+  if(menu) menu.onclick=openGameMenu;
+  if(state.suspended){
+    document.getElementById('resume-game').onclick=continueGame;
+    document.getElementById('end-game').onclick=openGameMenu;
+  }
   const timerInput = document.getElementById('in-timer');
   if(timerInput){
     document.getElementById('less').onclick = () => timerInput.stepDown();
@@ -3800,7 +3911,7 @@ async function onInstallClick(){
    ========================================================================= */
 safeLoad();
 setupPWA();
-if(state.phase !== 'setup' && !(state.phase==='round' && state.questions?.length===13)){
+if(state.phase !== 'setup' && !(state.phase==='summary' && state.endedEarly) && !(state.phase==='round' && state.questions?.length===13)){
   // при обновлении страницы посреди игры - безопаснее вернуться к настройке,
   // но сохраняем накопленную историю сыгранных вопросов, счётчик волчка и
   // данные команды, чтобы не вводить их заново в этот же вечер
