@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6f4ec">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ЧГК">
 <link rel="apple-touch-icon" id="apple-touch-icon-link">
 <link rel="icon" id="favicon-link">
@@ -16,8 +16,21 @@
 <style>
 :root{--ink:#17201f;--paper:#f6f4ec;--accent:#fa512d;--muted:#59635f;--line:#d5d6cd;--red-light:#bf3216;--gold:#e4401c;--gold-light:var(--ink)}
 *{box-sizing:border-box}
+html{
+  --status-height:env(safe-area-inset-top,0px);
+  --safe-top:calc(var(--status-height) + min(12px,var(--status-height)));
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  scroll-padding-top:var(--safe-top);
+  scroll-padding-bottom:var(--safe-bottom);
+  -webkit-text-size-adjust:100%;
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto;height:var(--safe-top);
+  background:var(--paper);pointer-events:none;z-index:3;
+}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-#app{min-height:100svh;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) 5vw max(24px,env(safe-area-inset-bottom))}
+#app{min-height:100svh;display:flex;flex-direction:column;padding:max(20px,var(--safe-top)) max(5vw,calc(env(safe-area-inset-right,0px) + 12px))
+  max(24px,calc(var(--safe-bottom) + 12px)) max(5vw,calc(env(safe-area-inset-left,0px) + 12px))}
 .owl-watermark,[hidden],.action-bar:empty{display:none!important}
 h1,h2,p{margin:0}button,input{font:inherit;color:inherit;min-width:0}button,summary{cursor:pointer;touch-action:manipulation}
 button{border:none;background:none;padding:0;font-weight:600;transition:background .15s,transform .15s}
@@ -75,7 +88,7 @@ details{border-bottom:1px solid var(--line);margin-bottom:20px}details[open]{pad
 .card,.reader,.btn-score,.banner{background:#fffef9;border:1px solid var(--line);border-radius:14px;padding:24px}
 .banner{margin:0 0 12px;background:#ebeae1;padding:13px 16px;font-size:15px}
 .flavor-card,.center,.undo-bar,.final-score,.answer-block{text-align:center}.flavor-card{padding:46px 16px;font-size:23px}.city{color:var(--muted)}
-.reader{padding:0}.reader-head{position:sticky;top:env(safe-area-inset-top);display:flex;align-items:center;gap:4px;background:#fffef9;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0;padding:8px;z-index:2}
+.reader{padding:0}.reader-head{position:sticky;top:var(--safe-top);display:flex;align-items:center;gap:4px;background:#fffef9;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0;padding:8px;z-index:2}
 .reader + .banner,.debt-note{margin-top:12px}
 .reader-head button{transition:none;min-height:44px;padding:0 16px;border-radius:8px;color:var(--muted)}
 .reader-head [aria-pressed=true]{background:var(--ink);color:white}
@@ -3553,7 +3566,8 @@ function attachEvents(){
       reader.querySelector('#answer-page').hidden = !answer;
       reader.querySelector('#question-tab').setAttribute('aria-pressed',String(!answer));
       reader.querySelector('#answer-tab').setAttribute('aria-pressed',String(answer));
-      if(reader.getBoundingClientRect().top < 0) reader.scrollIntoView({block:'start'});
+      const head = reader.querySelector('.reader-head');
+      if(reader.getBoundingClientRect().top < parseFloat(getComputedStyle(head).top)) reader.scrollIntoView({block:'start'});
     };
     reader.querySelector('#question-tab').onclick = () => show(false);
     reader.querySelector('#answer-tab').onclick = () => show(true);
