@@ -282,6 +282,18 @@ header.top{flex-direction:row;padding:0 0 20px}header.top .owl{width:44px;height
 .question-text,.answer-text,.final-score .big,.flavor-card .city{font-family:Georgia}.question-text{font-size:clamp(22px,3vw,30px);line-height:1.38;text-wrap:pretty}.flavor-card{padding:46px 16px}.flavor-card .from{font:24px Georgia;color:#fff}.flavor-card .city{color:var(--gold);font-size:22px}
 .timer-digits{font:normal 52px Georgia;font-variant-numeric:tabular-nums}.timer-ring-bg,.timer-ring-fg{stroke-width:4}.comment-text{font-size:17px}.answer-text{font-size:30px}.final-score .big{color:var(--gold);font-size:72px}.result-row{padding:14px}.result-row .qt{white-space:normal}.btn-sm{min-height:40px;font-size:14px}.score-buttons .btn{min-width:0;padding:10px 4px}.ios-tip{border:0}.secondary-row .btn{min-width:0;padding:10px 5px}
 @media(max-width:780px){.lobby{display:block;width:min(92%,460px);padding:20px 0}.hero svg{width:min(78vw,34vh,320px)}.hero h1{font-size:clamp(32px,9vw,42px);margin:0 0 12px}.hero p{font-size:11px}.console{margin-top:24px;padding:20px}.console h2{font-size:26px;margin:0 0 8px}.wrap{padding:16px}.card{padding:18px}.btn{font-size:15px}.score-side .label{font-size:10px}}
+</style><style>
+.host{margin:0 0 14px;font-family:system-ui}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.keys button{background:linear-gradient(115deg,#ffebc1,#edbf7c);color:#101e34;cursor:pointer;border:1px solid #f9dca8;border-radius:12px;padding:10px 4px;font:14px/1.25 system-ui}
+.keys button:disabled{opacity:1;cursor:default;background:#06142a88;color:#b9c9df;border-color:#adc8ef26}
+.keys small{display:block;margin-top:3px;font-size:12px}
+.keys button:disabled small{color:#99aecb}
+.specials{display:flex;justify-content:space-around;gap:6px;color:#bfd1ea;font-size:12px;margin-top:9px}
+.specials .now{color:#ffda95;font-weight:700}
+.action-bar:empty{display:none}
+@media(min-width:980px){.wrap:has(.host){max-width:1050px;display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:50px;align-content:center;grid-template-rows:auto auto auto auto}.wrap:has(.host)>:not(.stage){grid-column:1}.stage{grid-column:2;grid-row:1/5;align-self:center}.wheel-outer{width:min(45vw,58vh,480px)}}
+@media(max-width:979px){.wrap:has(.host){justify-content:flex-start;padding-top:10px}.wrap:has(.host) header.top{display:none}.scoreboard{margin-bottom:8px;padding:0 0 7px}.score-side .num{font-size:32px!important}.round-counter{margin-bottom:0}.wheel-zone{gap:14px;padding-top:0}.wheel-outer{width:min(83vw,44dvh,400px)}.keys button{padding:8px 3px}}
 </style></head>
 <body>
 <div class="owl-watermark">
@@ -3476,6 +3488,33 @@ function renderWheel(){
   </div>`;
 }
 
+function hostPanel(){
+  const phase=state.roundPhase;
+  const main=['timerRunning','timerPaused'].includes(phase);
+  const bonus=['bonusMinute','bonusMinutePaused'].includes(phase);
+  const blitz=phase.startsWith('blitz');
+  const ticking=main||bonus||['blitzTimerRunning','blitzTimerPaused'].includes(phase);
+  const used=state.creditMinuteUsedThisRound;
+  const credit=phase==='answer-ready' && creditMinuteEligible();
+  const paused=phase.endsWith('Paused');
+  const closed=['answer','scored'].includes(phase);
+  const reason=blitz?'Недоступно в блице':closed?'Раунд завершён':isZeroDiscussionRound()?'Без обсуждения':'';
+  function control(id,title,enabled,note){
+    return '<button type="button" id="'+id+'" '+(enabled?'':'disabled')+'><strong>'+title+'</strong><small>'+note+'</small></button>';
+  }
+  const statuses=['blitz','superblitz'].map((kind,i)=>{
+    const slot=state.questions.find(q=>q._kind===kind)?._playNumber;
+    const active=state.activeSlot===slot && blitz;
+    const status=active?'сейчас':state.remainingNumbers.includes(slot)?'на столе':'сыгран';
+    return '<span class="'+(active?'now':'')+'">'+(i?'Суперблиц':'Блиц')+' · '+status+'</span>';
+  }).join('');
+  return '<section class="host" aria-label="Пульт ведущего"><div class="keys">'+
+    control('btn-credit-minute','Минута в кредит',credit,credit?'Взять 60 секунд':used?'Уже взята':reason||(!creditMinuteEligible()?'После таймера при 0:5–4:5':'После отсчёта'))+
+    control('btn-early-answer','Досрочный ответ',main,main?(used?'Завершить отсчёт':'Запустить доп. минуту'):reason||(bonus||phase==='answer-ready'?'Обсуждение окончено':'Во время обсуждения'))+
+    control('btn-bonus-minute-done',bonus?'Ответ готов':'Доп. минута',bonus,bonus?'Завершить доп. минуту':reason||(used?'Уже взят кредит':state.usedBonusMinute?'Использована':phase==='answer-ready'?'Обсуждение окончено':'После досрочного ответа'))+
+    control('btn-pause-resume',paused?'Продолжить':'Пауза',ticking,ticking?(paused?'Возобновить таймер':'Остановить таймер'):'Таймер не запущен')+
+    '</div><div class="specials">'+statuses+'</div></section>';
+}
 function renderRound(){
   const q = state.questions[state.activeSlot - 1];
   const rp = state.roundPhase;
@@ -3552,7 +3591,6 @@ function renderRound(){
     </div>
     <div class="action-bar">
       <button class="btn btn-gold btn-block" id="btn-blitz-answered">Ответили!</button>
-      <button class="btn btn-ghost btn-sm" id="btn-pause-resume" style="align-self:center;">${paused ? '▶ Продолжить' : '⏸ Пауза'}</button>
     </div>`;
   } else if(rp === 'blitz-answer'){
     const isSuper = q._kind === 'superblitz';
@@ -3609,10 +3647,7 @@ function renderRound(){
       </div>
       ${state.creditMinuteUsedThisRound ? `<div class="debt-note">взята «минута в кредит»</div>` : ''}
     </div>
-    <div class="action-bar">
-      <button class="btn btn-gold btn-block" id="btn-early-answer">Досрочный ответ</button>
-      <button class="btn btn-ghost btn-sm" id="btn-pause-resume" style="align-self:center;">${paused ? '▶ Продолжить' : '⏸ Пауза'}</button>
-    </div>`;
+    `;
   } else if(rp === 'bonusMinute' || rp === 'bonusMinutePaused'){
     const paused = rp === 'bonusMinutePaused';
     body = `
@@ -3629,10 +3664,7 @@ function renderRound(){
         <div class="timer-digits" id="timer-digits">--:--</div>
       </div>
     </div>
-    <div class="action-bar">
-      <button class="btn btn-gold btn-block" id="btn-bonus-minute-done">Ответ готов</button>
-      <button class="btn btn-ghost btn-sm" id="btn-pause-resume" style="align-self:center;">${paused ? '▶ Продолжить' : '⏸ Пауза'}</button>
-    </div>`;
+    `;
   } else if(rp === 'answer-ready'){
     const readyMsg = state.usedBonusMinute
       ? `Ответ готов — доп. минута использована${state.bonusSecondsUsed!=null ? ` (${state.bonusSecondsUsed} сек из 60)` : ''}`
@@ -3645,7 +3677,6 @@ function renderRound(){
       <div class="muted">${readyMsg}</div>
     </div>
     <div class="action-bar">
-      ${creditMinuteEligible() ? `<button class="btn btn-outline btn-block" id="btn-credit-minute">🆘 Минута в кредит (счёт ${state.scoreExperts}:${state.scoreViewers})</button>` : ''}
       <button class="btn btn-gold btn-block" id="btn-reveal-answer">Показать ответ</button>
     </div>`;
   } else if(rp === 'answer'){
@@ -3686,7 +3717,8 @@ function renderRound(){
   <div class="wrap">
     <header class="top">${owlSVG()}<h1>Что? Где? Когда?</h1></header>
     ${renderScoreboard()}
-    ${body}
+    ${hostPanel()}
+    <div class="stage">${body}</div>
   </div>`;
 }
 
