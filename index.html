@@ -2,10 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="hz:canvas-width" content="480">
 <title>Что? Где? Когда? — пульт ведущего</title>
-<meta name="theme-color" content="#050d20">
+<meta name="theme-color" content="#f6f4ec">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,300 +14,118 @@
 <link rel="icon" id="favicon-link">
 <link rel="manifest" id="app-manifest-link">
 <style>
-  :root{
-    --bg:#050d20;
-    --bg2:#111309;
-    --felt-a:#0f2a1c;
-    --felt-b:#0a2016;
-    --card:#161a13;
-    --card-2:#1d2318;
-    --gold:#c9a227;
-    --gold-light:#eccd6a;
-    --gold-dim:#8a712a;
-    --red:#8c2222;
-    --red-light:#d0453a;
-    --text:#f3ecd8;
-    --muted:#a9a08a;
-    --ring-bg:#2a2a20;
-    --shadow:rgba(0,0,0,.55);
-  }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html,body{height:100%;}
-  body{
-    margin:0;
-    min-height:100dvh;
-    background:
-      radial-gradient(ellipse at 20% -10%, rgba(201,162,39,.10), transparent 55%),
-      radial-gradient(ellipse at 100% 0%, rgba(201,162,39,.06), transparent 45%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
-    color:var(--text);
-    font-family: Georgia, 'Times New Roman', 'PT Serif', serif;
-    display:flex; flex-direction:column; align-items:stretch;
-    user-select:none; -webkit-user-select:none;
-    overflow-x:hidden;
-  }
-  #app{ flex:1; display:flex; flex-direction:column; }
-  .wrap{ max-width:640px; margin:0 auto; width:100%; padding:14px 16px calc(18px + env(safe-area-inset-bottom)); flex:1; display:flex; flex-direction:column; }
-
-  header.top{
-    display:flex; align-items:center; gap:10px; justify-content:center;
-    padding:12px 16px 6px; text-align:center;
-  }
-  header.top .owl{ width:34px; height:34px; flex:none; }
-  header.top h1{
-    font-size:clamp(16px,4.4vw,22px); margin:0; letter-spacing:.04em;
-    font-weight:700; color:var(--gold-light);
-    text-shadow:0 1px 0 rgba(0,0,0,.5);
-  }
-
-  .card{
-    background:linear-gradient(180deg, var(--card-2), var(--card));
-    border:1px solid rgba(201,162,39,.25);
-    border-radius:16px;
-    box-shadow:0 10px 30px var(--shadow), inset 0 1px 0 rgba(255,255,255,.03);
-    padding:18px 16px;
-  }
-
-  h2.section-title{
-    font-size:clamp(15px,3.6vw,18px); color:var(--gold-light); margin:0 0 12px;
-    text-align:center; letter-spacing:.03em; font-weight:700;
-  }
-
-  label.field-label{ display:block; font-size:13px; color:var(--muted); margin:14px 0 6px; font-family: -apple-system, system-ui, sans-serif;}
-  input[type=text], input[type=number]{
-    width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(201,162,39,.35);
-    background:#0d100b; color:var(--text); font-size:16px; font-family: -apple-system, system-ui, sans-serif;
-  }
-  input:focus{ outline:2px solid var(--gold); }
-
-  .btn{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    min-height:58px; padding:12px 18px; border-radius:14px; border:none;
-    font-size:clamp(15px,4vw,17px); font-weight:700; cursor:pointer;
-    font-family: -apple-system, system-ui, sans-serif; letter-spacing:.01em;
-    transition:transform .08s ease, filter .15s ease, opacity .15s ease;
-    -webkit-user-select:none;
-  }
-  .btn:active{ transform:scale(.97); }
-  .btn[disabled]{ opacity:.45; pointer-events:none; }
-  .btn-gold{ background:linear-gradient(180deg, var(--gold-light), var(--gold-dim)); color:#211a05; box-shadow:0 6px 18px rgba(201,162,39,.25);}
-  .btn-ghost{ background:transparent; color:var(--gold-light); border:1.5px solid rgba(201,162,39,.5); }
-  .btn-outline{ background:rgba(255,255,255,.04); color:var(--text); border:1px solid rgba(255,255,255,.14); }
-  .btn-score{
-    background:linear-gradient(180deg, #232a1c, #171b12); color:var(--text);
-    border:1.5px solid rgba(201,162,39,.4); box-shadow:0 6px 16px rgba(0,0,0,.35);
-  }
-  .btn-score:active{ background:linear-gradient(180deg, #2a331f, #1b2016); }
-  .btn-sm{ min-height:44px; font-size:13px; padding:8px 14px; border-radius:10px; }
-  .btn-block{ width:100%; }
-  .btn-row{ display:flex; gap:10px; }
-
-  .muted{ color:var(--muted); font-family:-apple-system, system-ui, sans-serif; font-size:13px; }
-  .center{ text-align:center; }
-
-  /* ---------- setup ---------- */
-  .setup-stack{ display:flex; flex-direction:column; gap:6px; margin-top:6px;}
-  .pool-stat{ text-align:center; font-family:-apple-system, system-ui, sans-serif; font-size:12.5px; color:var(--muted); margin-top:10px;}
-  .banner{
-    background:rgba(201,162,39,.12); border:1px solid rgba(201,162,39,.4); color:var(--gold-light);
-    border-radius:10px; padding:10px 12px; font-size:13px; font-family:-apple-system, system-ui, sans-serif;
-    margin:10px 0; text-align:center;
-  }
-  .install-row{ margin-top:14px; }
-  .roster-chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-  .roster-chip{ min-height:40px; padding:8px 14px; font-size:14px; }
-  .roster-chip.active{ background:rgba(201,162,39,.22); border-color:var(--gold-light); }
-  .ios-tip{
-    background:rgba(255,255,255,.04); border:1px dashed rgba(201,162,39,.4); color:var(--muted);
-    border-radius:10px; padding:10px 12px; font-size:12.5px; font-family:-apple-system, system-ui, sans-serif;
-    margin-top:10px; text-align:center; line-height:1.5;
-  }
-
-  /* ---------- scoreboard ---------- */
-  .scoreboard{
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    background:radial-gradient(ellipse at center, var(--felt-a), var(--felt-b));
-    border:1px solid rgba(201,162,39,.3); border-radius:14px; padding:10px 14px; margin-bottom:14px;
-    box-shadow:inset 0 0 30px rgba(0,0,0,.4);
-  }
-  .score-side{ text-align:center; flex:1; }
-  .score-side .label{ font-size:11px; letter-spacing:.08em; color:var(--muted); font-family:-apple-system,system-ui,sans-serif; text-transform:uppercase;}
-  .score-side .num{ font-size:clamp(26px,7vw,34px); font-weight:800; line-height:1.1; }
-  .score-side.experts .num{ color:#78d78e; }
-  .score-side.viewers .num{ color:#ef8378; }
-  .score-mid{ font-size:20px; color:var(--gold); opacity:.7; font-weight:400; }
-  .round-counter{ text-align:center; font-family:-apple-system,system-ui,sans-serif; font-size:12.5px; color:var(--muted); margin-bottom:10px; letter-spacing:.03em;}
-
-  /* ---------- wheel ---------- */
-  .wheel-zone{ display:flex; flex-direction:column; align-items:center; gap:16px; padding:10px 0 4px; }
-  .wheel-outer{
-    position:relative; width:min(78vw,320px); height:min(78vw,320px);
-    filter:drop-shadow(0 16px 30px rgba(0,0,0,.6));
-  }
-  .wheel-svg{ width:100%; height:100%; overflow:visible; }
-  .wheel-backdrop{ fill:#070906; }
-  .wheel-bezel-outer{ fill:none; stroke:url(#bezelGrad); stroke-width:5; }
-  .wheel-bezel-inner{ fill:none; stroke:rgba(0,0,0,.5); stroke-width:1.5; }
-  .wedge{ stroke:var(--gold-dim); stroke-width:1; stroke-linejoin:round; }
-  .wedge-a{ fill:#173722; }
-  .wedge-b{ fill:#0f2517; }
-  .wedge-13{ fill:url(#wedge13Grad); stroke:var(--gold-light); stroke-width:1.6; }
-  .wedge-blitz{ fill:url(#wedgeBlitzGrad); stroke:#a8f0f5; stroke-width:1.6; }
-  .wedge-super{ fill:url(#wedgeSuperGrad); stroke:#ffc4bd; stroke-width:1.6; }
-  .wedge-played{ opacity:.4; }
-  .wheel-tick{ stroke:var(--gold-dim); stroke-width:1; opacity:.65; }
-  .wheel-tick-major{ stroke:var(--gold-light); stroke-width:1.4; opacity:.85; }
-  .wheel-num-label{
-    font-family:-apple-system,system-ui,sans-serif; font-weight:700; font-size:15px;
-    fill:var(--gold-light); text-anchor:middle; dominant-baseline:central;
-    paint-order:stroke; stroke:rgba(0,0,0,.35); stroke-width:2px;
-  }
-  .wheel-num-label.b13{ fill:#2a1c05; font-size:15px; font-weight:800; stroke:none; }
-  .wheel-num-label.special{ font-size:17px; stroke:none; }
-  .wheel-num-label.played{ fill:#6b6455; font-size:17px; stroke:rgba(0,0,0,.25); }
-  .wheel-gloss{ fill:url(#glossGrad); pointer-events:none; }
-  .wheel-arrow-g{
-    transform-box:view-box; transform-origin:100px 100px;
-    transition: transform 3.2s cubic-bezier(.14,.85,.28,1);
-  }
-  .wheel-arrow-shape{ fill:url(#arrowGrad); stroke:#5a4715; stroke-width:.75; filter:drop-shadow(0 3px 5px rgba(0,0,0,.55)); }
-  .wheel-arrow-spine{ stroke:rgba(255,255,255,.35); stroke-width:1; }
-  .wheel-hub-outer{ fill:url(#hubGrad); stroke:#3a2f10; stroke-width:1.5; }
-  .wheel-hub-inner{ fill:#100c04; }
-
-  /* ---------- flavor ---------- */
-  .flavor-card{ text-align:center; padding:22px 16px; }
-  .flavor-card .from{ font-size:13px; color:var(--muted); font-family:-apple-system,system-ui,sans-serif; margin-bottom:6px;}
-  .flavor-card .who{ font-size:clamp(17px,5vw,21px); color:var(--gold-light); font-weight:700; }
-  .flavor-card .city{ font-size:clamp(15px,4.4vw,18px); color:var(--text); margin-top:4px; }
-
-  /* ---------- question ---------- */
-  .question-text{
-    font-size:clamp(18px,5.4vw,23px); line-height:1.5; text-align:center; padding:6px 4px 4px;
-  }
-  .qmeta{ text-align:center; margin-top:14px; font-family:-apple-system,system-ui,sans-serif; font-size:12px; color:var(--muted); }
-
-  /* ---------- timer ---------- */
-  .timer-zone{ display:flex; flex-direction:column; align-items:center; gap:14px; padding:8px 0; }
-  .timer-ring-wrap{ position:relative; width:min(50vw,210px); height:min(50vw,210px); }
-  .timer-ring-wrap.compact{ width:min(38vw,160px); height:min(38vw,160px); }
-  .timer-ring-wrap svg{ width:100%; height:100%; transform:rotate(-90deg); }
-  .timer-ring-bg{ fill:none; stroke:var(--ring-bg); stroke-width:12; }
-  .timer-ring-fg{ fill:none; stroke:var(--gold); stroke-width:12; stroke-linecap:round; transition:stroke .3s ease; }
-  .timer-digits{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-size:clamp(38px,11vw,56px); font-weight:800; font-family:-apple-system,system-ui,sans-serif;
-  }
-  .timer-ring-wrap.compact .timer-digits{ font-size:clamp(28px,7.5vw,38px); }
-  .timer-ring-fg.warn{ stroke:#e0b23a; }
-  .timer-ring-fg.danger{ stroke:var(--red-light); }
-  .timer-digits.danger{ color:var(--red-light); }
-  .debt-note{ text-align:center; font-size:12px; color:#e0b23a; font-family:-apple-system,system-ui,sans-serif; }
-
-  /* ---------- answer ---------- */
-  .answer-block{ text-align:center; }
-  .answer-label{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-family:-apple-system,system-ui,sans-serif;}
-  .answer-text{ font-size:clamp(19px,5.6vw,24px); color:var(--gold-light); font-weight:700; margin:6px 0 14px; }
-  .accept-text{ font-size:13px; color:var(--muted); font-family:-apple-system,system-ui,sans-serif; margin-top:-8px; margin-bottom:14px;}
-  .comment-text{ font-size:15px; line-height:1.5; color:var(--text); text-align:left; background:rgba(255,255,255,.03); border-radius:10px; padding:12px 14px; margin-bottom:10px;}
-  .attribution{ font-size:12px; color:var(--muted); font-family:-apple-system,system-ui,sans-serif; text-align:left; line-height:1.6; }
-
-  .score-buttons{ display:flex; gap:14px; margin-top:18px; }
-  .score-buttons .btn{ flex:1; flex-direction:column; min-height:74px; gap:6px; }
-  .score-dot{ width:11px; height:11px; border-radius:50%; display:inline-block; box-shadow:0 0 6px currentColor; }
-  .score-buttons .btn span.label{ font-weight:700; font-size:15px; }
-
-  .undo-bar{ display:flex; justify-content:center; margin-top:10px; }
-
-  /* ---------- action bar ---------- */
-  .action-bar{ margin-top:16px; display:flex; flex-direction:column; gap:10px; }
-  .secondary-row{ display:flex; gap:10px; }
-  .secondary-row .btn{ flex:1; }
-
-  /* ---------- summary ---------- */
-  .final-score{ text-align:center; padding:8px 0 6px; }
-  .final-score .big{ font-size:clamp(40px,13vw,60px); font-weight:800; }
-  .final-score .who{ font-size:14px; color:var(--muted); font-family:-apple-system,system-ui,sans-serif; margin-top:4px;}
-  .result-list{ margin-top:16px; display:flex; flex-direction:column; gap:8px; }
-  .result-row{
-    display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:10px;
-    background:rgba(255,255,255,.03); font-family:-apple-system,system-ui,sans-serif; font-size:13px;
-  }
-  .result-row .dot{ width:10px; height:10px; border-radius:50%; flex:none; }
-  .result-row .dot.ok{ background:#78d78e; }
-  .result-row .dot.no{ background:#ef8378; }
-  .result-row .qn{ color:var(--muted); flex:none; width:20px; }
-  .result-row .qt{ flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-
-  .owl-watermark{ position:fixed; right:-30px; bottom:-30px; width:220px; opacity:.03; pointer-events:none; z-index:0;}
-
-  ::selection{ background: rgba(201,162,39,.35); }
-  :root{--bg:#050d20;--bg2:#031b18;--card:#072822;--card-2:#103b32;--felt-a:#116849;--felt-b:#043828;--gold:#d9b677;--gold-light:#ffe2a6;--gold-dim:#ad8950;--muted:#bed0c5;--text:#fff8e9}
-  body{background:radial-gradient(ellipse at 50% 20%,#10543e,transparent 65%),linear-gradient(#041e1b,#020e10) fixed;background-attachment:fixed}
-  .wrap{max-width:580px;padding-top:max(18px,env(safe-area-inset-top))}
-  header.top{flex-direction:column;gap:4px;padding:2vh 0 3vh}
-  header.top .owl{width:66px;height:66px;filter:drop-shadow(0 3px 12px #dca85540)}
-  header.top h1{font-size:clamp(26px,7vw,36px);font-weight:400;letter-spacing:.025em}
-  .card,.scoreboard{border:1px solid #c8a26094;border-radius:12px;box-shadow:0 12px 35px #0005,inset 0 0 0 4px #06211c,inset 0 0 0 5px #dcbc7729;padding:22px}
-  .section-title,.round-counter,.answer-label{letter-spacing:.12em!important;text-transform:uppercase;font:500 14px system-ui!important}
-  input[type=text],input[type=number]{background:#031c19;border-radius:6px}
-  .btn{border-radius:8px}.btn-gold{background:linear-gradient(#ffe8b1,#d4ad67);box-shadow:inset 0 1px #fff9,0 5px 16px #0004}
-  .btn-score{background:#0b382e}.score-side .num{font:normal 40px Georgia;color:#ffe7ac!important;font-variant-numeric:tabular-nums}
-  .scoreboard{padding:14px}.wedge-a{fill:#116449}.wedge-b{fill:#0a503c}.wedge{stroke:#d6bd8155;stroke-width:.6}
-  .wheel-num-label{font: bold 10px Georgia;fill:#33251b;stroke:none}
-  .wheel-num-label.b13{fill:#fff0c8;font-size:12px}
-  .wheel-outer{width:min(82vw,370px);height:min(82vw,370px)}
-  .wheel-zone{gap:26px}#btn-spin{min-width:72%}
-  .muted,.pool-stat,.ios-tip{line-height:1.55}.owl-watermark{display:none}
- .wheel-num-label.special{font-size:10px;fill:#33251b}</style>
-<style>
-:root{--gold:#edc588;--gold-light:#f7d8a1;--muted:#a8b7ce;--text:#fff8ed;--ring-bg:#233855}
-body{background:#050d20 radial-gradient(ellipse at 50% 25%,#163566 0,#091a37 43%,#050d20 85%) fixed;font-family:system-ui;color:var(--text)}
-.wrap{max-width:680px;padding:24px 20px 36px;justify-content:center}
-.lobby{display:grid;align-items:center;gap:6vw;grid-template-columns:1.15fr 1fr;width:min(1100px,93%);margin:auto;padding:36px 0}
-.hero{text-align:center}.hero svg{display:block;width:min(100%,470px);margin:auto;filter:drop-shadow(0 10px 24px #020b20)}
-.hero h1{font:normal clamp(38px,4.4vw,65px)/1 Georgia;margin:8px 0 20px;letter-spacing:-.05em}
-.kicker,.hero p,.round-counter,.answer-label{font:600 12px/1.6 system-ui;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);text-align:center}
-.hero p{margin:0;color:#b7c8e3;letter-spacing:.11em}
-.console{padding:34px;background:linear-gradient(145deg,#172e52aa,#08142caa);border:1px solid #afcafa30;border-radius:24px;box-shadow:0 28px 80px #0003}
-.console h2{font:normal 34px Georgia;margin:0 0 24px}
-label.field-label{color:#c3d1e6;font-size:14px;margin:16px 0 7px}
-input[type=text],input[type=number]{background:#050e2180;border:1px solid #a2bce13d;padding:15px;border-radius:10px;color:white}
-input::placeholder{color:#8296b5}details{margin:14px 0}summary{cursor:pointer;color:#d9e3f1;font-size:15px;padding:8px 0}summary::marker{color:var(--gold)}
-.btn{border-radius:14px;font-size:16px;font-weight:600;min-height:54px}.btn-gold{background:linear-gradient(110deg,#ffebc1,#edbf7c);color:#152038;box-shadow:0 7px 24px #01081755}.btn:hover{filter:brightness(1.09)}
-.pool-stat{font-size:13px;margin-top:16px}.card,.scoreboard,.btn-score{background:linear-gradient(135deg,#19365c,#0c1f3e);border:1px solid #b6d4ff30;border-radius:20px;box-shadow:0 16px 48px #02091855}
-header.top{flex-direction:row;padding:0 0 20px}header.top .owl{width:44px;height:44px}header.top h1{font:normal 23px Georgia;color:#fff4df}
-.scoreboard{background:none;border:none;box-shadow:none;padding:6px 0 16px;border-bottom:1px solid #a5bedd36;border-radius:0}.score-side{display:flex;flex-direction:column-reverse;gap:4px}.num{font-size:50px!important}.score-mid{font:36px Georgia}.round-counter{overflow-wrap:anywhere;letter-spacing:.11em}
-.wheel-outer{width:min(84vw,48vh,450px);height:auto;aspect-ratio:1}.wheel-backdrop{fill:#07162e}.wedge-a{fill:#154574}.wedge-b{fill:#10375e}.wedge{stroke:#d9ba8270}.wheel-zone{gap:24px}#btn-spin{width:min(100%,360px)}
-.question-text,.answer-text,.final-score .big,.flavor-card .city{font-family:Georgia}.question-text{font-size:clamp(22px,3vw,30px);line-height:1.38;text-wrap:pretty}.flavor-card{padding:46px 16px}.flavor-card .from{font:24px Georgia;color:#fff}.flavor-card .city{color:var(--gold);font-size:22px}
-.timer-digits{font:normal 52px Georgia;font-variant-numeric:tabular-nums}.timer-ring-bg,.timer-ring-fg{stroke-width:4}.comment-text{font-size:17px}.answer-text{font-size:30px}.final-score .big{color:var(--gold);font-size:72px}.result-row{padding:14px}.result-row .qt{white-space:normal}.btn-sm{min-height:40px;font-size:14px}.score-buttons .btn{min-width:0;padding:10px 4px}.ios-tip{border:0}.secondary-row .btn{min-width:0;padding:10px 5px}
-@media(max-width:780px){.lobby{display:block;width:min(92%,460px);padding:20px 0}.hero svg{width:min(78vw,34vh,320px)}.hero h1{font-size:clamp(32px,9vw,42px);margin:0 0 12px}.hero p{font-size:11px}.console{margin-top:24px;padding:20px}.console h2{font-size:26px;margin:0 0 8px}.wrap{padding:16px}.card{padding:18px}.btn{font-size:15px}.score-side .label{font-size:10px}}
-</style><style>
-.host{margin:0 0 14px;font-family:system-ui}
-.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.keys button{background:linear-gradient(115deg,#ffebc1,#edbf7c);color:#101e34;cursor:pointer;border:1px solid #f9dca8;border-radius:12px;padding:10px 4px;font:14px/1.25 system-ui}
-.keys button:disabled{opacity:1;cursor:default;background:#06142a88;color:#b9c9df;border-color:#adc8ef26}
-.keys small{display:block;margin-top:3px;font-size:12px}
-.keys button:disabled small{color:#99aecb}
-.specials{display:flex;justify-content:space-around;gap:6px;color:#bfd1ea;font-size:12px;margin-top:9px}
-.specials .now{color:#ffda95;font-weight:700}
-.action-bar:empty{display:none}
-@media(min-width:980px){.wrap:has(.host){max-width:1050px;display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:50px;align-content:center;grid-template-rows:auto auto auto auto}.wrap:has(.host)>:not(.stage){grid-column:1}.stage{grid-column:2;grid-row:1/5;align-self:center}.wheel-outer{width:min(45vw,58vh,480px)}}
-@media(max-width:979px){.wrap:has(.host){justify-content:flex-start;padding-top:10px}.wrap:has(.host) header.top{display:none}.scoreboard{margin-bottom:8px;padding:0 0 7px}.score-side .num{font-size:32px!important}.round-counter{margin-bottom:0}.wheel-zone{gap:14px;padding-top:0}.wheel-outer{width:min(83vw,44dvh,400px)}.keys button{padding:8px 3px}}
+:root{--ink:#17201f;--paper:#f6f4ec;--accent:#fa512d;--muted:#59635f;--line:#d5d6cd;--red-light:#bf3216;--gold:#e4401c;--gold-light:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+#app{min-height:100svh;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) 5vw max(24px,env(safe-area-inset-bottom))}
+.owl-watermark,[hidden],.action-bar:empty{display:none!important}
+h1,h2,p{margin:0}button,input{font:inherit;color:inherit;min-width:0}button,summary{cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;padding:0;font-weight:600;transition:background .15s,transform .15s}
+button:active:not(:disabled){transform:scale(.98)}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #227b89;outline-offset:3px}
+.lobby,.wrap{margin:auto;width:min(100%,1080px)}
+.mast,.top{display:flex;align-items:center;gap:12px;border-bottom:1.5px solid;padding-bottom:16px}
+.mast b,.top h1{font-size:21px;letter-spacing:-.05em}
+.mast span,.round-counter,.answer-label,.score-side .label,.qmeta,.edition{font:600 12px/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.07em}
+.mast span{margin-left:auto}
+.mast i{width:18px;height:18px;background:var(--accent);border-radius:50%;box-shadow:inset 0 0 0 5px var(--ink)}
+.spread,.wrap:has(.desk){display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:8%}
+.spread{padding:clamp(34px,7vh,86px) 0}
+.hero{text-align:center}.hero svg{display:block;width:94%;margin:auto}
+.hero h1{font-size:clamp(32px,4.35vw,54px);line-height:1.1;letter-spacing:-.065em;margin:20px 0 12px}
+.hero p,.pool-stat,.muted,.ios-tip,.attribution,.accept-text,.who{color:var(--muted);font-size:14px}
+.console{width:100%;max-width:430px;justify-self:end}
+.console h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.06em;line-height:1.1;margin-bottom:32px}
+.field-label,summary{display:block;font-size:15px;font-weight:550;margin:16px 0 8px}
+input{display:block;width:100%;padding:14px 16px;border:1px solid #bfc2b9;background:#fffef9;border-radius:10px}
+summary{display:flex;align-items:center;justify-content:space-between;margin:0;padding:16px 0;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:23px;font-weight:400}details[open] summary:after{content:'−'}
+details{border-bottom:1px solid var(--line);margin-bottom:20px}details[open]{padding-bottom:18px}details .field-label{margin-top:4px}
+.duration,.step{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.duration label{margin:0}.step{border:1px solid #bfc2b9;border-radius:10px;background:#fffef9;gap:0}
+.step button{width:44px;height:46px;font-size:22px;font-weight:400}
+.step input{width:48px;text-align:center;padding:0;border:0;border-radius:0;font-weight:600;appearance:textfield}
+.step input::-webkit-inner-spin-button{appearance:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 16px;border-radius:10px;border:1px solid var(--line)}
+.btn-block{width:100%}.btn-gold,.keys button:enabled{background:var(--ink);color:white;border-color:transparent}
+#btn-draw,#btn-spin{background:var(--accent);color:#161916;justify-content:space-between;padding:0 22px;font-weight:700}
+#btn-draw:after,#btn-spin:after{content:'→';font:26px Arial}
+@media(hover:hover){.btn:hover:not(:disabled),.keys button:enabled:hover{filter:brightness(1.15)}.step button:hover,summary:hover{color:#c63613}}
+.btn:disabled{opacity:.55}.pool-stat,.ios-tip,.install-row{margin-top:16px}.pool-stat{display:flex;justify-content:space-between;font-size:13px}
+.wrap{max-width:660px;overflow-wrap:anywhere}.wrap:has(.desk){max-width:1100px;grid-template-columns:minmax(330px, .8fr) minmax(0,1.2fr);gap:6%}
+@media(min-width:851px){.stage:has(.reader){align-self:start;padding-top:20px}}
+.top{margin-bottom:20px}.top .owl{width:56px}.desk,.stage{min-width:0}
+.round-counter,.qmeta,.answer-label{color:var(--muted);text-align:center}
+.scoreboard,.keys,.specials,.score-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
+.scoreboard{position:relative;margin:10px 0 22px}
+.score-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:32px;color:#92968e}
+.num,.big{font-size:64px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.keys button{border:1px solid var(--line);border-radius:10px;padding:12px 4px;font-size:15px}
+.keys button:disabled{color:#58605b;background:#eeeee7}.keys small{display:block;font-size:12px;font-weight:400;margin-top:3px;text-wrap:balance}
+.specials{font-size:13px;margin-top:14px;color:var(--muted)}.now,.danger,.debt-note{color:var(--red-light)}
+.wheel-zone,.action-bar{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.wheel-zone{align-items:center;margin:0;gap:24px}.wheel-outer{width:min(100%,65vh,520px);aspect-ratio:1}
+.wheel-svg{display:block;width:100%;height:100%;overflow:visible}
+.wheel-backdrop,.wheel-hub-outer{fill:var(--ink)}
+.wedge{stroke:#ffffff42;stroke-width:.4}.wedge-a{fill:#273330}.wedge-b{fill:#1c2725}.wedge-blitz{fill:#247b77}.wedge-super{fill:#b83020}.wedge-13{fill:#a86a28}.wedge-played{fill:#444c49}
+.wheel-bezel-outer,.wheel-bezel-inner{fill:none;stroke:var(--paper);stroke-width:.45}.wheel-tick-major{stroke:var(--ink);stroke-width:1}
+.wheel-arrow-g{transform-box:view-box;transform-origin:100px 100px;transition:transform 3.2s cubic-bezier(.14,.85,.28,1)}
+.wheel-arrow-shape,.wheel-hub-inner{fill:var(--accent)}.wheel-hub-outer{stroke:var(--paper);stroke-width:.7}
+#btn-spin{width:min(100%,390px)}
+.card,.reader,.btn-score,.banner{background:#fffef9;border:1px solid var(--line);border-radius:14px;padding:24px}
+.banner{margin:0 0 12px;background:#ebeae1;padding:13px 16px;font-size:15px}
+.flavor-card,.center,.undo-bar,.final-score,.answer-block{text-align:center}.flavor-card{padding:46px 16px;font-size:23px}.city{color:var(--muted)}
+.reader{padding:0}.reader-head{position:sticky;top:env(safe-area-inset-top);display:flex;align-items:center;gap:4px;background:#fffef9;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0;padding:8px;z-index:2}
+.reader + .banner,.debt-note{margin-top:12px}
+.reader-head button{transition:none;min-height:44px;padding:0 16px;border-radius:8px;color:var(--muted)}
+.reader-head [aria-pressed=true]{background:var(--ink);color:white}
+.reader article{padding:24px;min-height:185px}.question-text{font-size:clamp(20px,2vw,26px);line-height:1.42;letter-spacing:-.018em;user-select:text}
+.qmeta{text-align:left;margin-top:20px}.answer-text{font-size:26px;font-weight:650;letter-spacing:-.03em}
+.comment-text,.accept-text,.attribution,.score-buttons,.undo-bar,.roster-chips{margin-top:14px}
+.timer-zone{margin-left:auto;display:flex;align-items:center;gap:6px}
+.timer-ring-wrap{display:flex;align-items:center;gap:7px}.timer-ring-wrap svg{width:26px;height:26px;transform:rotate(-90deg)}
+.timer-ring-bg,.timer-ring-fg{fill:none;stroke:#e1e2db;stroke-width:14}.timer-ring-fg{stroke:#19736b}.timer-ring-fg.warn{stroke:#c47800}.timer-ring-fg.danger{stroke:var(--accent)}
+.timer-digits{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.btn-score{padding:12px 4px}.score-dot,.dot{display:inline-block;width:10px;height:10px;flex:none;border-radius:50%}.ok{background:#19736b}.no{background:var(--accent)}
+.result-row{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.roster-chips{display:flex;flex-wrap:wrap;gap:6px}.roster-chip.active{background:#e2eee9;border-color:#19736b}
+@media(max-width:850px){
+.lobby,.wrap:has(.desk){max-width:560px}.spread,.wrap:has(.desk){display:block}.spread{padding:24px 0 0}.console{margin:26px auto 0;max-width:none}
+.hero svg{width:min(66vw,30vh,300px)}.hero h1{margin:10px 0 6px;font-size:clamp(28px,8.6vw,42px)}
+.console h2{font-size:25px;margin-bottom:12px}.mast{padding-bottom:12px}.mast b{font-size:18px}.mast span{font-size:11px}
+.wrap:has(.desk){margin:0 auto}.desk .top{display:none}.desk{margin-bottom:18px}.scoreboard{margin:4px 0 10px}.score-side{display:flex;flex-direction:column-reverse}.score-side .label,.round-counter{font-size:11px}.num{font-size:36px}.score-mid{top:35%;font-size:24px}
+.keys button{font-size:14px;padding:8px 3px}.keys small{font-size:11px}.specials{margin-top:8px;font-size:12px}
+.wheel-outer{width:min(100%,49dvh,max(220px,100dvh - 325px),430px)}.wheel-zone{gap:16px}.reader article,.card{padding:18px}
+.reader-head button{padding:0 12px;font-size:15px}
+}
+@media(max-width:380px){#app{padding-inline:12px}.step button{width:38px}.duration label,.keys button{font-size:13px}.keys small{font-size:11px}.reader-head button{padding:0 8px}.timer-digits{font-size:20px}.mast span{font-size:10px}.score-buttons .btn{font-size:14px}}
 </style></head>
 <body>
-<div class="owl-watermark">
-  <svg viewBox="0 0 100 100" fill="currentColor" style="color:var(--gold)">
-    <ellipse cx="50" cy="58" rx="34" ry="38"/>
-    <circle cx="34" cy="42" r="14"/><circle cx="66" cy="42" r="14"/>
-    <circle cx="34" cy="42" r="6" fill="#050d20"/><circle cx="66" cy="42" r="6" fill="#050d20"/>
-    <polygon points="50,50 44,62 56,62"/>
-  </svg>
-</div>
 <div id="app"></div>
 
-<template id="tpl-owl"><svg viewBox="0 0 400 240" class="owl" aria-hidden="true" fill="none" stroke="#eac78d" stroke-width="1.5"><circle cx="200" cy="116" r="103" stroke-opacity=".4"/><circle cx="200" cy="116" r="93" stroke-opacity=".25"/><path transform="rotate(0 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(6 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(12 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(18 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(24 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(30 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(36 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(42 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(48 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(54 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(60 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(66 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(72 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(78 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(84 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(90 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(96 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(102 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(108 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(114 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(120 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(126 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(132 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(138 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(144 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(150 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(156 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(162 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(168 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(174 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(180 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(186 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(192 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(198 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(204 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(210 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(216 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(222 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(228 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(234 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(240 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(246 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(252 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(258 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(264 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(270 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(276 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(282 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(288 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(294 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(300 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(306 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(312 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(318 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(324 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(330 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(336 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(342 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(348 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(354 200 116)" d="M200 13v4" opacity=".6"/><path d="M200 24L208 40L200 55L192 40Z" fill="#ffe2a8"/><g transform=""><path fill="#102b53" d="M200 72L119 39L141 88L127 137L200 224"/><path d="M200 89L120 40L148 96L200 155M200 181L132 123M200 203L128 139M200 128L134 55" stroke-width="2"/><path d="M200 91Q170 77 145 79Q143 124 184 125Z" fill="#06162d"/><circle cx="170" cy="99" r="15" fill="#e8bd78"/><circle cx="170" cy="99" r="9" fill="#081b37"/><circle cx="174" cy="95" r="2" fill="white"/><path d="M137 91L14 86L126 157L142 153L125 132Z" fill="#102b53"/><path d="M24 87L112 148" /><path d="M44 88L116 142" /><path d="M64 89L120 136" /><path d="M84 90L124 130" /><path d="M104 91L128 124" /><path d="M18 76L120 80M56 67L116 72M94 61L114 65"/></g><g transform="translate(400 0) scale(-1 1)"><path fill="#102b53" d="M200 72L119 39L141 88L127 137L200 224"/><path d="M200 89L120 40L148 96L200 155M200 181L132 123M200 203L128 139M200 128L134 55" stroke-width="2"/><path d="M200 91Q170 77 145 79Q143 124 184 125Z" fill="#06162d"/><circle cx="170" cy="99" r="15" fill="#e8bd78"/><circle cx="170" cy="99" r="9" fill="#081b37"/><circle cx="174" cy="95" r="2" fill="white"/><path d="M137 91L14 86L126 157L142 153L125 132Z" fill="#102b53"/><path d="M24 87L112 148" /><path d="M44 88L116 142" /><path d="M64 89L120 136" /><path d="M84 90L124 130" /><path d="M104 91L128 124" /><path d="M18 76L120 80M56 67L116 72M94 61L114 65"/></g><path d="M200 90L213 120L200 145L187 120Z" fill="#efc687"/><path d="M200 90V145L213 120Z" fill="#9d6d3e"/></svg></template>
-
+<template id="tpl-owl">
+<svg class="owl" viewBox="0 0 480 320" aria-hidden="true" fill="#17201f">
+  <defs>
+    <g id="wing">
+      <path d="M238 305Q118 298 63 186L9 78Q103 84 164 129Z"/>
+      <path d="M24 92Q122 113 184 215M34 114Q115 136 174 228M47 140Q109 159 168 242M62 167Q111 187 162 253M81 198Q116 213 157 266" stroke="#f6f4ec" fill="none" stroke-width="4"/>
+    </g>
+    <g id="eye">
+      <circle cx="181" cy="146" r="58" fill="#f6f4ec"/>
+      <circle cx="181" cy="146" r="49"/>
+      <circle cx="181" cy="146" r="41" fill="#f6f4ec"/>
+      <circle cx="190" cy="144" r="30"/>
+      <circle cx="201" cy="134" r="8" fill="#f6f4ec"/>
+      <path d="M114 51L239 104L233 118L130 82Z"/>
+    </g>
+  </defs>
+  <circle cx="240" cy="157" r="154" fill="#fa512d"/>
+  <use href="#wing"/><use href="#wing" transform="translate(480) scale(-1 1)"/>
+  <path d="M114 51L240 93L366 51L348 202Q328 286 240 316Q152 286 132 202Z"/>
+  <use href="#eye"/><use href="#eye" transform="translate(480) scale(-1 1)"/>
+  <path d="M220 177L240 164L260 177L240 218Z" fill="#fa512d"/>
+  <path d="M172 215L240 252L308 215M184 241L240 272L296 241M202 271L240 292L278 271" fill="none" stroke="#f6f4ec" stroke-width="5"/>
+</svg></template>
 <script>
 'use strict';
 
@@ -3368,23 +3186,23 @@ function renderSetup(){
   const remaining = total - state.playedQuestionIds.length;
   const poolResetsNext = remaining < DRAW_SIZE;
   return `
-  <main class="lobby"><section class="hero">${owlSVG()}<h1>Что? Где? Когда?</h1><p>13 секторов · Игра до 6 очков</p></section><section class="console"><h2>Новая игра</h2>
+  <main class="lobby"><header class="mast"><i></i><b>Пульт ведущего</b><span>${total} вопросов</span></header><div class="spread"><section class="hero">${owlSVG()}<h1>Что? Где? Когда?</h1><p>13 секторов · Игра до 6 очков</p></section><section class="console"><h2>Новая игра</h2>
       <label class="field-label" for="in-team">Название команды</label>
       <input type="text" id="in-team" placeholder="Знатоки" value="${esc(state.teamName)}">
       <details><summary>Игроки и капитан</summary><label class="field-label" for="in-roster">Состав команды (через запятую)</label>
       <input type="text" id="in-roster" placeholder="Аня, Борис, Вика..." value="${esc(state.teamRoster.join(', '))}">
       <label class="field-label" for="in-captain">Капитан</label>
       <input type="text" id="in-captain" placeholder="Одно из имён выше" value="${esc(state.captain)}">
-      </details><label class="field-label" for="in-timer">Время на обсуждение, секунд</label>
-      <input type="number" id="in-timer" min="15" max="180" step="5" value="${state.timerDuration}">
+      </details><div class="duration"><label class="field-label" for="in-timer">Обсуждение, сек</label><div class="step"><button id="less" aria-label="На 5 секунд меньше">−</button>
+      <input type="number" id="in-timer" min="10" max="300" step="5" value="${state.timerDuration}"><button id="more" aria-label="На 5 секунд больше">+</button></div></div>
       <div class="setup-stack">
         <button class="btn btn-gold btn-block" id="btn-draw" style="margin-top:20px;">Начать игру</button>
       </div>
-      <div class="pool-stat">В базе ${total} вопросов · сыграно ${state.playedQuestionIds.length} · осталось ${Math.max(0,remaining)}</div>
+      <div class="pool-stat"><span>Сыграно ${state.playedQuestionIds.length} из ${total}</span><span>Осталось ${Math.max(0,remaining)}</span></div>
       ${poolResetsNext ? `<div class="banner">Вопросы почти закончились — эта игра начнёт новый круг (возможны повторы прошлых вопросов)</div>` : ''}
     ${pwa.canInstall ? `<div class="install-row"><button class="btn btn-outline btn-block" id="btn-install">Установить как приложение</button></div>` : ''}
     ${pwa.showIosTip ? `<div class="ios-tip">На iPhone/iPad: чтобы открыть как приложение — нажмите «Поделиться» в Safari, затем «На экран „Домой“».</div>` : ''}
-    </section></main>`;
+    </section></div></main>`;
 }
 
 function renderScoreboard(){
@@ -3399,7 +3217,7 @@ function renderScoreboard(){
 
 function renderWheel(){
   const cx=100, cy=100;
-  const rOuter=90, rBezel=93, rTick=98, rTickMajor=101, rLabel=71;
+  const rOuter=90, rBezel=93, rTick=98, rTickMajor=99, rLabel=71;
   let wedges='', ticks='', labels='';
   for(let idx=0; idx<SECTOR_COUNT; idx++){
     const center = idx * SECTOR_STEP;
@@ -3417,13 +3235,13 @@ function renderWheel(){
     ticks += `<line class="wheel-tick-major" x1="${tx1}" y1="${ty1}" x2="${tx2}" y2="${ty2}"/>`;
 
     if(!played){
-      const [px,py]=polarPoint(cx,cy,83,center);
+      const [px,py]=polarPoint(cx,cy,83.5,center);
       const mark=kind==='blitz'?'Б':kind==='superblitz'?'СБ':num;
-      labels += `<g transform="rotate(${center} 100 100) translate(100 33)">
+      labels += `<g transform="rotate(${center} 100 100) translate(100 34)">
         <use href="#sealedLetter"/>
       </g><g transform="translate(${px} ${py})">
-      <rect x="-8" y="-5.4" width="16" height="10.8" rx="5.4" fill="#091932" stroke="#e1bb77" stroke-width=".42"/>
-      <text text-anchor="middle" y="2.85" font-family="Georgia,serif" font-size="8.6" font-weight="bold" fill="#ffebbd">${mark}</text></g>`;
+      <rect x="-8" y="-5.4" width="16" height="10.8" rx="5.4" fill="#17201f"/>
+      <text text-anchor="middle" y="2.65" font-family="Arial" font-size="7.5" font-weight="bold" fill="#fffef9">${mark}</text></g>`;
     }
   }
   const svg = `
@@ -3445,27 +3263,6 @@ function renderWheel(){
         <circle cy="1.15" r="2.46" fill="#881529" stroke="#ec8262" stroke-width=".33"/>
         <path d="M0 -.65L.48 .69L1.7 1.15L.48 1.61L0 2.95L-.48 1.61L-1.7 1.15L-.48 .69Z" fill="#f1ca83"/>
       </g>
-      <linearGradient id="bezelGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#eccd6a"/><stop offset="55%" stop-color="#8a712a"/><stop offset="100%" stop-color="#eccd6a"/>
-      </linearGradient>
-      <linearGradient id="wedge13Grad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#e0b23a"/><stop offset="100%" stop-color="#8a611a"/>
-      </linearGradient>
-      <linearGradient id="wedgeBlitzGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#6fe0e8"/><stop offset="100%" stop-color="#145a63"/>
-      </linearGradient>
-      <linearGradient id="wedgeSuperGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ff8a80"/><stop offset="100%" stop-color="#7a1020"/>
-      </linearGradient>
-      <radialGradient id="hubGrad" cx="35%" cy="30%" r="75%">
-        <stop offset="0" stop-color="#f5e0a0"/><stop offset="55%" stop-color="#c9a227"/><stop offset="100%" stop-color="#7a5c14"/>
-      </radialGradient>
-      <linearGradient id="arrowGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f5e0a0"/><stop offset="50%" stop-color="#eccd6a"/><stop offset="100%" stop-color="#a4841f"/>
-      </linearGradient>
-      <radialGradient id="glossGrad" cx="50%" cy="18%" r="55%">
-        <stop offset="0" stop-color="rgba(255,255,255,.16)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-      </radialGradient>
     </defs>
     <circle class="wheel-backdrop" cx="100" cy="100" r="96"/>
     <g>${wedges}</g>
@@ -3473,7 +3270,7 @@ function renderWheel(){
     <circle class="wheel-bezel-outer" cx="100" cy="100" r="${rBezel}"/>
     <circle class="wheel-bezel-inner" cx="100" cy="100" r="${rOuter-1}"/>
     <g>${labels}</g>
-    <circle class="wheel-gloss" cx="100" cy="100" r="${rOuter}"/>
+
     <g class="wheel-arrow-g" id="wheel-arrow" style="transform:rotate(${state.wheelRotation}deg)">
       <line class="wheel-arrow-spine" x1="100" y1="45" x2="100" y2="100"/>
       <path class="wheel-arrow-shape" d="M100 45 L105 56 L102 55 L103 115 L97 115 L98 55 L95 56 Z"/>
@@ -3509,16 +3306,54 @@ function hostPanel(){
     return '<span class="'+(active?'now':'')+'">'+(i?'Суперблиц':'Блиц')+' · '+status+'</span>';
   }).join('');
   return '<section class="host" aria-label="Пульт ведущего"><div class="keys">'+
-    control('btn-credit-minute','Минута в кредит',credit,credit?'Взять 60 секунд':used?'Уже взята':reason||(!creditMinuteEligible()?'После таймера при 0:5–4:5':'После отсчёта'))+
+    control('btn-credit-minute','Минута в кредит',credit,credit?'Взять 60 секунд':used?'Уже взята':reason||(!creditMinuteEligible()?'После отсчёта · 0:5–4:5':'После отсчёта'))+
     control('btn-early-answer','Досрочный ответ',main,main?(used?'Завершить отсчёт':'Запустить доп. минуту'):reason||(bonus||phase==='answer-ready'?'Обсуждение окончено':'Во время обсуждения'))+
     control('btn-bonus-minute-done',bonus?'Ответ готов':'Доп. минута',bonus,bonus?'Завершить доп. минуту':reason||(used?'Уже взят кредит':state.usedBonusMinute?'Использована':phase==='answer-ready'?'Обсуждение окончено':'После досрочного ответа'))+
     control('btn-pause-resume',paused?'Продолжить':'Пауза',ticking,ticking?(paused?'Возобновить таймер':'Остановить таймер'):'Таймер не запущен')+
     '</div><div class="specials">'+statuses+'</div></section>';
 }
+function renderReader(item, meta, timer, revealed){
+  const key = state.activeSlot + '-' + (state.blitz?.qIndex ?? 0);
+  const previous = document.querySelector('.reader');
+  if(previous?.dataset.key === key && previous.querySelector('#answer-tab').getAttribute('aria-pressed') === 'true'){
+    revealed = true;
+  }
+  return `<section class="reader" data-key="${key}">
+    <div class="reader-head">
+      <button id="question-tab" aria-controls="question-page" aria-pressed="${!revealed}">Вопрос</button>
+      <button id="answer-tab" aria-controls="answer-page" aria-pressed="${revealed}">Ответ</button>
+      ${timer ? `<div class="timer-zone"><div class="timer-ring-wrap">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="timer-ring-bg" cx="60" cy="60" r="54"/>
+          <circle class="timer-ring-fg" id="timer-ring-fg" cx="60" cy="60" r="54"/>
+        </svg><div class="timer-digits" id="timer-digits" role="timer">--:--</div>
+      </div></div>` : ''}
+    </div>
+    <article id="question-page" ${revealed?'hidden':''}>
+      <div class="question-text">${nl2br(item.question)}</div>
+      ${meta ? `<div class="qmeta">${meta}</div>` : ''}
+    </article>
+    <article id="answer-page" ${revealed?'':'hidden'}>
+      <div class="answer-text">${esc(item.answer)}</div>
+      ${item.acceptable ? `<div class="accept-text">Засчитывать также: ${esc(item.acceptable)}</div>` : ''}
+      ${item.comment ? `<div class="comment-text">${nl2br(item.comment)}</div>` : ''}
+      ${item.author ? `<div class="attribution">Автор: ${esc(item.author)}</div>` : ''}
+      ${item.tournament ? `<div class="attribution">Турнир «${esc(item.tournament)}»</div>` : ''}
+      ${item.source ? `<div class="attribution">Источник: ${esc(item.source)}</div>` : ''}
+    </article>
+  </section>`;
+}
 function renderRound(){
   const q = state.questions[state.activeSlot - 1];
   const rp = state.roundPhase;
   let body = '';
+  function reader(){
+    const blitz = rp.startsWith('blitz');
+    const item = blitz ? q._blitzQuestions[state.blitz.qIndex] : q;
+    const timer = ['timerRunning','timerPaused','bonusMinute','bonusMinutePaused','blitzTimerRunning','blitzTimerPaused'].includes(rp);
+    const meta = blitz ? '' : 'Сектор '+q._playNumber+(isZeroDiscussionRound()?' · без обсуждения':'');
+    return renderReader(item,meta,timer,rp==='answer'||rp==='blitz-answer');
+  }
 
   if(rp === 'intro'){
     body = (isZeroDiscussionRound() ? `<div class="banner">⚠ Этот раунд — без обсуждения (возврат «минуты в кредит»)</div>` : '') + renderWheel();
@@ -3541,7 +3376,7 @@ function renderRound(){
   } else if(rp === 'blitz-select-player'){
     const chips = state.teamRoster.map(name => `<button class="btn btn-outline roster-chip" data-name="${esc(name)}">${esc(name)}${name===state.captain?' 👑':''}</button>`).join('');
     body = `
-    <div class="banner">🏆 Выпал СУПЕРБЛИЦ — за столом остаётся один игрок (решает капитан)</div>
+    <div class="banner">Выпал СУПЕРБЛИЦ — за столом остаётся один игрок (решает капитан)</div>
     <div class="card center">
       ${chips ? `<div class="roster-chips">${chips}</div>` : ''}
       <label class="field-label" for="in-blitz-player" style="margin-top:14px;">${state.teamRoster.length ? 'или впишите другое имя' : 'Впишите имя игрока'}</label>
@@ -3553,55 +3388,37 @@ function renderRound(){
   } else if(rp === 'blitz-intro'){
     const isSuper = q._kind === 'superblitz';
     body = `
-    <div class="banner">${isSuper ? '🏆 СУПЕРБЛИЦ' : '⚡ БЛИЦ'} — три вопроса от телезрителей, 20 секунд на каждый. Нужны все три верных подряд — одна ошибка проваливает сектор.${isSuper && state.blitz.player ? ` Отвечает: <b>${esc(state.blitz.player)}</b>.` : (!isSuper ? ' Отвечает вся команда.' : '')}</div>
+    <div class="banner">${isSuper ? 'СУПЕРБЛИЦ' : 'БЛИЦ'} — три вопроса от телезрителей, 20 секунд на каждый. Нужны все три верных подряд — одна ошибка проваливает сектор.${isSuper && state.blitz.player ? ` Отвечает: <b>${esc(state.blitz.player)}</b>.` : (!isSuper ? ' Отвечает вся команда.' : '')}</div>
     <div class="action-bar">
       <button class="btn btn-gold btn-block" id="btn-blitz-start">Начать</button>
     </div>`;
   } else if(rp === 'blitz-question'){
     const isSuper = q._kind === 'superblitz';
-    const bq = q._blitzQuestions[state.blitz.qIndex];
     const zd = isZeroDiscussionRound();
     body = `
-    <div class="banner">${isSuper ? '🏆 Суперблиц' : '⚡ Блиц'} · вопрос ${state.blitz.qIndex+1} из 3${state.blitz.player ? ' · ' + esc(state.blitz.player) : ''}${zd ? ' · без обсуждения' : ''}</div>
-    <div class="card">
-      <div class="question-text">${nl2br(bq.question)}</div>
-    </div>
+    <div class="banner">${isSuper ? 'Суперблиц' : 'Блиц'} · вопрос ${state.blitz.qIndex+1} из 3${state.blitz.player ? ' · ' + esc(state.blitz.player) : ''}${zd ? ' · без обсуждения' : ''}</div>
+    ${reader()}
+
     <div class="action-bar">
       ${zd
-        ? `<button class="btn btn-gold btn-block" id="btn-blitz-skip">Показать ответ</button>`
+        ? `<button class="btn btn-gold btn-block" id="btn-blitz-skip">Перейти к оценке</button>`
         : `<button class="btn btn-gold btn-block" id="btn-blitz-timer-start">Начать отсчёт — 20 сек</button>`}
     </div>`;
   } else if(rp === 'blitzTimerRunning' || rp === 'blitzTimerPaused'){
     const isSuper = q._kind === 'superblitz';
-    const paused = rp === 'blitzTimerPaused';
-    const bq = q._blitzQuestions[state.blitz.qIndex];
     body = `
-    <div class="banner">${isSuper ? '🏆 Суперблиц' : '⚡ Блиц'} · вопрос ${state.blitz.qIndex+1} из 3${state.blitz.player ? ' · ' + esc(state.blitz.player) : ''}</div>
-    <div class="card">
-      <div class="question-text" style="font-size:clamp(15px,4vw,17px); opacity:.85;">${nl2br(bq.question)}</div>
-    </div>
-    <div class="timer-zone">
-      <div class="timer-ring-wrap compact">
-        <svg viewBox="0 0 120 120">
-          <circle class="timer-ring-bg" cx="60" cy="60" r="54"/>
-          <circle class="timer-ring-fg" id="timer-ring-fg" cx="60" cy="60" r="54"/>
-        </svg>
-        <div class="timer-digits" id="timer-digits">--:--</div>
-      </div>
-    </div>
+    <div class="banner">${isSuper ? 'Суперблиц' : 'Блиц'} · вопрос ${state.blitz.qIndex+1} из 3${state.blitz.player ? ' · ' + esc(state.blitz.player) : ''}</div>
+    ${reader()}
+
     <div class="action-bar">
-      <button class="btn btn-gold btn-block" id="btn-blitz-answered">Ответили!</button>
+      <button class="btn btn-gold btn-block" id="btn-blitz-answered">Завершить отсчёт</button>
     </div>`;
   } else if(rp === 'blitz-answer'){
     const isSuper = q._kind === 'superblitz';
-    const bq = q._blitzQuestions[state.blitz.qIndex];
     body = `
-    <div class="banner">${isSuper ? '🏆 Суперблиц' : '⚡ Блиц'} · вопрос ${state.blitz.qIndex+1} из 3</div>
-    <div class="card answer-block">
-      <div class="answer-label">Ответ</div>
-      <div class="answer-text">${esc(bq.answer)}</div>
-      ${bq.comment ? `<div class="comment-text">${nl2br(bq.comment)}</div>` : ''}
-    </div>
+    <div class="banner">${isSuper ? 'Суперблиц' : 'Блиц'} · вопрос ${state.blitz.qIndex+1} из 3</div>
+    ${reader()}
+
     <div class="score-buttons">
       <button class="btn btn-score" id="btn-blitz-correct"><span class="score-dot" style="color:#78d78e; background:#78d78e;"></span><span class="label">Верно</span></button>
       <button class="btn btn-score" id="btn-blitz-wrong"><span class="score-dot" style="color:#ef8378; background:#ef8378;"></span><span class="label">Неверно</span></button>
@@ -3613,7 +3430,7 @@ function renderRound(){
     body = `
     <div class="card center">
       <div class="answer-label">${isSuper ? 'СУПЕРБЛИЦ' : 'БЛИЦ'}</div>
-      <div class="answer-text" style="${won ? '' : 'color:var(--red-light);'}">${won ? 'Пройден!' : '❌ Не пройден'}</div>
+      <div class="answer-text" style="${won ? '' : 'color:var(--red-light);'}">${won ? 'Пройден!' : 'Не пройден'}</div>
       <div class="muted">${correctCount} из ${state.blitz.results.length} верных${!won ? ' — сектор проигран' : ' подряд'}</div>
     </div>
     <div class="action-bar">
@@ -3622,76 +3439,40 @@ function renderRound(){
   } else if(rp === 'question'){
     const zd = isZeroDiscussionRound();
     body = `
-    <div class="card">
-      <div class="question-text">${nl2br(q.question)}</div>
-      <div class="qmeta">Выпал номер ${q._playNumber} на волчке${zd ? ' · раунд без обсуждения' : ''}</div>
-    </div>
+    ${reader()}
+
     <div class="action-bar">
       ${zd
-        ? `<button class="btn btn-gold btn-block" id="btn-skip-discussion">Показать ответ</button>`
+        ? `<button class="btn btn-gold btn-block" id="btn-skip-discussion">Перейти к оценке</button>`
         : `<button class="btn btn-gold btn-block" id="btn-start-timer">Начать отсчёт — ${state.timerDuration} сек</button>`}
     </div>`;
   } else if(rp === 'timerRunning' || rp === 'timerPaused'){
-    const paused = rp === 'timerPaused';
     body = `
-    <div class="card">
-      <div class="question-text" style="font-size:clamp(15px,4vw,17px); opacity:.85;">${nl2br(q.question)}</div>
-    </div>
-    <div class="timer-zone">
-      <div class="timer-ring-wrap">
-        <svg viewBox="0 0 120 120">
-          <circle class="timer-ring-bg" cx="60" cy="60" r="54"/>
-          <circle class="timer-ring-fg" id="timer-ring-fg" cx="60" cy="60" r="54"/>
-        </svg>
-        <div class="timer-digits" id="timer-digits">--:--</div>
-      </div>
-      ${state.creditMinuteUsedThisRound ? `<div class="debt-note">взята «минута в кредит»</div>` : ''}
-    </div>
+    ${reader()}
+    ${state.creditMinuteUsedThisRound ? `<div class="debt-note">Минута в кредит</div>` : ''}
     `;
   } else if(rp === 'bonusMinute' || rp === 'bonusMinutePaused'){
-    const paused = rp === 'bonusMinutePaused';
     body = `
-    <div class="card">
-      <div class="question-text" style="font-size:clamp(15px,4vw,17px); opacity:.85;">${nl2br(q.question)}</div>
-    </div>
-    <div class="banner">Дополнительная минута — знатоки уточняют и формулируют ответ</div>
-    <div class="timer-zone">
-      <div class="timer-ring-wrap">
-        <svg viewBox="0 0 120 120">
-          <circle class="timer-ring-bg" cx="60" cy="60" r="54"/>
-          <circle class="timer-ring-fg" id="timer-ring-fg" cx="60" cy="60" r="54"/>
-        </svg>
-        <div class="timer-digits" id="timer-digits">--:--</div>
-      </div>
-    </div>
+    ${reader()}
+    <div class="banner">Дополнительная минута на формулировку ответа</div>
     `;
   } else if(rp === 'answer-ready'){
     const readyMsg = state.usedBonusMinute
       ? `Ответ готов — доп. минута использована${state.bonusSecondsUsed!=null ? ` (${state.bonusSecondsUsed} сек из 60)` : ''}`
       : 'Время вышло!';
     body = `
-    <div class="card">
-      <div class="question-text" style="font-size:clamp(15px,4vw,17px); opacity:.85;">${nl2br(q.question)}</div>
-    </div>
+    ${reader()}
+
     <div class="card center" style="margin-top:12px;">
       <div class="muted">${readyMsg}</div>
     </div>
     <div class="action-bar">
-      <button class="btn btn-gold btn-block" id="btn-reveal-answer">Показать ответ</button>
+      <button class="btn btn-gold btn-block" id="btn-reveal-answer">Перейти к оценке</button>
     </div>`;
   } else if(rp === 'answer'){
-    const attrBits = [];
-    if(q.author) attrBits.push('Автор: ' + esc(q.author));
-    if(q.tournament) attrBits.push('Из турнира «' + esc(q.tournament) + '»');
-    if(q.source) attrBits.push('Источник: ' + esc(q.source));
     body = `
-    <div class="card answer-block">
-      <div class="answer-label">Ответ</div>
-      <div class="answer-text">${esc(q.answer)}</div>
-      ${q.acceptable ? `<div class="accept-text">Засчитывать также: ${esc(q.acceptable)}</div>` : ''}
-      ${q.comment ? `<div class="comment-text">${nl2br(q.comment)}</div>` : ''}
-      ${attrBits.length ? `<div class="attribution">${attrBits.join('<br>')}</div>` : ''}
-    </div>
+    ${reader()}
+
     <div class="score-buttons">
       <button class="btn btn-score" id="btn-score-experts"><span class="score-dot" style="color:#78d78e; background:#78d78e;"></span><span class="label">Знатоки</span></button>
       <button class="btn btn-score" id="btn-score-viewers"><span class="score-dot" style="color:#ef8378; background:#ef8378;"></span><span class="label">Телезрители</span></button>
@@ -3700,7 +3481,7 @@ function renderRound(){
     const last = state.results[state.results.length-1];
     body = `
     <div class="card center">
-      <div class="muted" style="margin-bottom:8px;">Засчитано: ${last.correct ? 'Знатокам' : '❌ Телезрителям'}</div>
+      <div class="muted" style="margin-bottom:8px;">Засчитано: ${last.correct ? 'Знатокам' : 'Телезрителям'}</div>
       <div class="final-score" style="padding:2px 0;">
         <div class="big">${state.scoreExperts} : ${state.scoreViewers}</div>
       </div>
@@ -3715,9 +3496,9 @@ function renderRound(){
 
   return `
   <div class="wrap">
-    <header class="top">${owlSVG()}<h1>Что? Где? Когда?</h1></header>
+    <aside class="desk"><header class="top">${owlSVG()}<h1>Что? Где? Когда?</h1></header>
     ${renderScoreboard()}
-    ${hostPanel()}
+    ${hostPanel()}</aside>
     <div class="stage">${body}</div>
   </div>`;
 }
@@ -3760,6 +3541,24 @@ function once(id, fn){
   });
 }
 function attachEvents(){
+  const timerInput = document.getElementById('in-timer');
+  if(timerInput){
+    document.getElementById('less').onclick = () => timerInput.stepDown();
+    document.getElementById('more').onclick = () => timerInput.stepUp();
+  }
+  const reader = document.querySelector('.reader');
+  if(reader){
+    const show = answer => {
+      reader.querySelector('#question-page').hidden = answer;
+      reader.querySelector('#answer-page').hidden = !answer;
+      reader.querySelector('#question-tab').setAttribute('aria-pressed',String(!answer));
+      reader.querySelector('#answer-tab').setAttribute('aria-pressed',String(answer));
+      if(reader.getBoundingClientRect().top < 0) reader.scrollIntoView({block:'start'});
+    };
+    reader.querySelector('#question-tab').onclick = () => show(false);
+    reader.querySelector('#answer-tab').onclick = () => show(true);
+    reader.onkeydown = e => { if(e.key==='Escape') show(false); };
+  }
   once('btn-draw', () => {
     const teamEl = document.getElementById('in-team');
     const timerEl = document.getElementById('in-timer');
@@ -3837,8 +3636,8 @@ function setupPWA(){
       description: 'Приложение ведущего для домашней игры «Что? Где? Когда?»',
       display: 'standalone',
       orientation: 'portrait',
-      background_color: '#050d20',
-      theme_color: '#050d20',
+      background_color: '#f6f4ec',
+      theme_color: '#f6f4ec',
       icons: [
         { src: 'data:image/png;base64,' + ICON_192_B64, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
         { src: 'data:image/png;base64,' + ICON_512_B64, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
