@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="hz:canvas-width" content="480">
 <title>Что? Где? Когда? — пульт ведущего</title>
-<meta name="theme-color" content="#021413">
+<meta name="theme-color" content="#050d20">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
 <link rel="manifest" id="app-manifest-link">
 <style>
   :root{
-    --bg:#021413;
+    --bg:#050d20;
     --bg2:#111309;
     --felt-a:#0f2a1c;
     --felt-b:#0a2016;
@@ -242,7 +242,7 @@
   .owl-watermark{ position:fixed; right:-30px; bottom:-30px; width:220px; opacity:.03; pointer-events:none; z-index:0;}
 
   ::selection{ background: rgba(201,162,39,.35); }
-  :root{--bg:#021413;--bg2:#031b18;--card:#072822;--card-2:#103b32;--felt-a:#116849;--felt-b:#043828;--gold:#d9b677;--gold-light:#ffe2a6;--gold-dim:#ad8950;--muted:#bed0c5;--text:#fff8e9}
+  :root{--bg:#050d20;--bg2:#031b18;--card:#072822;--card-2:#103b32;--felt-a:#116849;--felt-b:#043828;--gold:#d9b677;--gold-light:#ffe2a6;--gold-dim:#ad8950;--muted:#bed0c5;--text:#fff8e9}
   body{background:radial-gradient(ellipse at 50% 20%,#10543e,transparent 65%),linear-gradient(#041e1b,#020e10) fixed;background-attachment:fixed}
   .wrap{max-width:580px;padding-top:max(18px,env(safe-area-inset-top))}
   header.top{flex-direction:column;gap:4px;padding:2vh 0 3vh}
@@ -260,35 +260,41 @@
   .wheel-zone{gap:26px}#btn-spin{min-width:72%}
   .muted,.pool-stat,.ios-tip{line-height:1.55}.owl-watermark{display:none}
  .wheel-num-label.special{font-size:10px;fill:#33251b}</style>
-</head>
+<style>
+:root{--gold:#edc588;--gold-light:#f7d8a1;--muted:#a8b7ce;--text:#fff8ed;--ring-bg:#233855}
+body{background:#050d20 radial-gradient(ellipse at 50% 25%,#163566 0,#091a37 43%,#050d20 85%) fixed;font-family:system-ui;color:var(--text)}
+.wrap{max-width:680px;padding:24px 20px 36px;justify-content:center}
+.lobby{display:grid;align-items:center;gap:6vw;grid-template-columns:1.15fr 1fr;width:min(1100px,93%);margin:auto;padding:36px 0}
+.hero{text-align:center}.hero svg{display:block;width:min(100%,470px);margin:auto;filter:drop-shadow(0 10px 24px #020b20)}
+.hero h1{font:normal clamp(38px,4.4vw,65px)/1 Georgia;margin:8px 0 20px;letter-spacing:-.05em}
+.kicker,.hero p,.round-counter,.answer-label{font:600 12px/1.6 system-ui;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);text-align:center}
+.hero p{margin:0;color:#b7c8e3;letter-spacing:.11em}
+.console{padding:34px;background:linear-gradient(145deg,#172e52aa,#08142caa);border:1px solid #afcafa30;border-radius:24px;box-shadow:0 28px 80px #0003}
+.console h2{font:normal 34px Georgia;margin:0 0 24px}
+label.field-label{color:#c3d1e6;font-size:14px;margin:16px 0 7px}
+input[type=text],input[type=number]{background:#050e2180;border:1px solid #a2bce13d;padding:15px;border-radius:10px;color:white}
+input::placeholder{color:#8296b5}details{margin:14px 0}summary{cursor:pointer;color:#d9e3f1;font-size:15px;padding:8px 0}summary::marker{color:var(--gold)}
+.btn{border-radius:14px;font-size:16px;font-weight:600;min-height:54px}.btn-gold{background:linear-gradient(110deg,#ffebc1,#edbf7c);color:#152038;box-shadow:0 7px 24px #01081755}.btn:hover{filter:brightness(1.09)}
+.pool-stat{font-size:13px;margin-top:16px}.card,.scoreboard,.btn-score{background:linear-gradient(135deg,#19365c,#0c1f3e);border:1px solid #b6d4ff30;border-radius:20px;box-shadow:0 16px 48px #02091855}
+header.top{flex-direction:row;padding:0 0 20px}header.top .owl{width:44px;height:44px}header.top h1{font:normal 23px Georgia;color:#fff4df}
+.scoreboard{background:none;border:none;box-shadow:none;padding:6px 0 16px;border-bottom:1px solid #a5bedd36;border-radius:0}.score-side{display:flex;flex-direction:column-reverse;gap:4px}.num{font-size:50px!important}.score-mid{font:36px Georgia}.round-counter{overflow-wrap:anywhere;letter-spacing:.11em}
+.wheel-outer{width:min(84vw,48vh,450px);height:auto;aspect-ratio:1}.wheel-backdrop{fill:#07162e}.wedge-a{fill:#154574}.wedge-b{fill:#10375e}.wedge{stroke:#d9ba8270}.wheel-zone{gap:24px}#btn-spin{width:min(100%,360px)}
+.question-text,.answer-text,.final-score .big,.flavor-card .city{font-family:Georgia}.question-text{font-size:clamp(22px,3vw,30px);line-height:1.38;text-wrap:pretty}.flavor-card{padding:46px 16px}.flavor-card .from{font:24px Georgia;color:#fff}.flavor-card .city{color:var(--gold);font-size:22px}
+.timer-digits{font:normal 52px Georgia;font-variant-numeric:tabular-nums}.timer-ring-bg,.timer-ring-fg{stroke-width:4}.comment-text{font-size:17px}.answer-text{font-size:30px}.final-score .big{color:var(--gold);font-size:72px}.result-row{padding:14px}.result-row .qt{white-space:normal}.btn-sm{min-height:40px;font-size:14px}.score-buttons .btn{min-width:0;padding:10px 4px}.ios-tip{border:0}.secondary-row .btn{min-width:0;padding:10px 5px}
+@media(max-width:780px){.lobby{display:block;width:min(92%,460px);padding:20px 0}.hero svg{width:min(78vw,34vh,320px)}.hero h1{font-size:clamp(32px,9vw,42px);margin:0 0 12px}.hero p{font-size:11px}.console{margin-top:24px;padding:20px}.console h2{font-size:26px;margin:0 0 8px}.wrap{padding:16px}.card{padding:18px}.btn{font-size:15px}.score-side .label{font-size:10px}}
+</style></head>
 <body>
 <div class="owl-watermark">
   <svg viewBox="0 0 100 100" fill="currentColor" style="color:var(--gold)">
     <ellipse cx="50" cy="58" rx="34" ry="38"/>
     <circle cx="34" cy="42" r="14"/><circle cx="66" cy="42" r="14"/>
-    <circle cx="34" cy="42" r="6" fill="#021413"/><circle cx="66" cy="42" r="6" fill="#021413"/>
+    <circle cx="34" cy="42" r="6" fill="#050d20"/><circle cx="66" cy="42" r="6" fill="#050d20"/>
     <polygon points="50,50 44,62 56,62"/>
   </svg>
 </div>
 <div id="app"></div>
 
-<template id="tpl-owl">
-  <svg class="owl" viewBox="0 0 100 100" aria-hidden="true">
-    <ellipse cx="50" cy="60" rx="30" ry="34" fill="url(#og)"/>
-    <circle cx="36" cy="44" r="13" fill="#0d100b" stroke="#c9a227" stroke-width="2.5"/>
-    <circle cx="64" cy="44" r="13" fill="#0d100b" stroke="#c9a227" stroke-width="2.5"/>
-    <circle cx="36" cy="44" r="5" fill="#eccd6a"/>
-    <circle cx="64" cy="44" r="5" fill="#eccd6a"/>
-    <polygon points="50,50 45,60 55,60" fill="#eccd6a"/>
-    <path d="M20 40 Q30 20 42 34 Z" fill="#c9a227"/>
-    <path d="M80 40 Q70 20 58 34 Z" fill="#c9a227"/>
-    <defs>
-      <linearGradient id="og" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#8a712a"/><stop offset="1" stop-color="#3a2f10"/>
-      </linearGradient>
-    </defs>
-  </svg>
-</template>
+<template id="tpl-owl"><svg viewBox="0 0 400 240" class="owl" aria-hidden="true" fill="none" stroke="#eac78d" stroke-width="1.5"><circle cx="200" cy="116" r="103" stroke-opacity=".4"/><circle cx="200" cy="116" r="93" stroke-opacity=".25"/><path transform="rotate(0 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(6 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(12 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(18 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(24 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(30 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(36 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(42 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(48 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(54 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(60 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(66 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(72 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(78 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(84 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(90 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(96 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(102 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(108 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(114 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(120 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(126 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(132 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(138 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(144 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(150 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(156 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(162 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(168 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(174 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(180 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(186 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(192 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(198 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(204 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(210 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(216 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(222 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(228 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(234 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(240 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(246 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(252 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(258 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(264 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(270 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(276 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(282 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(288 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(294 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(300 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(306 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(312 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(318 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(324 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(330 200 116)" d="M200 13v9" opacity=".6"/><path transform="rotate(336 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(342 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(348 200 116)" d="M200 13v4" opacity=".6"/><path transform="rotate(354 200 116)" d="M200 13v4" opacity=".6"/><path d="M200 24L208 40L200 55L192 40Z" fill="#ffe2a8"/><g transform=""><path fill="#102b53" d="M200 72L119 39L141 88L127 137L200 224"/><path d="M200 89L120 40L148 96L200 155M200 181L132 123M200 203L128 139M200 128L134 55" stroke-width="2"/><path d="M200 91Q170 77 145 79Q143 124 184 125Z" fill="#06162d"/><circle cx="170" cy="99" r="15" fill="#e8bd78"/><circle cx="170" cy="99" r="9" fill="#081b37"/><circle cx="174" cy="95" r="2" fill="white"/><path d="M137 91L14 86L126 157L142 153L125 132Z" fill="#102b53"/><path d="M24 87L112 148" /><path d="M44 88L116 142" /><path d="M64 89L120 136" /><path d="M84 90L124 130" /><path d="M104 91L128 124" /><path d="M18 76L120 80M56 67L116 72M94 61L114 65"/></g><g transform="translate(400 0) scale(-1 1)"><path fill="#102b53" d="M200 72L119 39L141 88L127 137L200 224"/><path d="M200 89L120 40L148 96L200 155M200 181L132 123M200 203L128 139M200 128L134 55" stroke-width="2"/><path d="M200 91Q170 77 145 79Q143 124 184 125Z" fill="#06162d"/><circle cx="170" cy="99" r="15" fill="#e8bd78"/><circle cx="170" cy="99" r="9" fill="#081b37"/><circle cx="174" cy="95" r="2" fill="white"/><path d="M137 91L14 86L126 157L142 153L125 132Z" fill="#102b53"/><path d="M24 87L112 148" /><path d="M44 88L116 142" /><path d="M64 89L120 136" /><path d="M84 90L124 130" /><path d="M104 91L128 124" /><path d="M18 76L120 80M56 67L116 72M94 61L114 65"/></g><path d="M200 90L213 120L200 145L187 120Z" fill="#efc687"/><path d="M200 90V145L213 120Z" fill="#9d6d3e"/></svg></template>
 
 <script>
 'use strict';
@@ -3350,28 +3356,23 @@ function renderSetup(){
   const remaining = total - state.playedQuestionIds.length;
   const poolResetsNext = remaining < DRAW_SIZE;
   return `
-  <div class="wrap">
-    <header class="top">${owlSVG()}<h1>Что? Где? Когда?</h1></header>
-    <div class="card">
-      <h2 class="section-title">Настройка игры</h2>
-      <label class="field-label" for="in-team">Название команды (необязательно)</label>
+  <main class="lobby"><section class="hero">${owlSVG()}<h1>Что? Где? Когда?</h1><p>13 секторов · Игра до 6 очков</p></section><section class="console"><h2>Новая игра</h2>
+      <label class="field-label" for="in-team">Название команды</label>
       <input type="text" id="in-team" placeholder="Знатоки" value="${esc(state.teamName)}">
-      <label class="field-label" for="in-roster">Состав команды (через запятую)</label>
+      <details><summary>Игроки и капитан</summary><label class="field-label" for="in-roster">Состав команды (через запятую)</label>
       <input type="text" id="in-roster" placeholder="Аня, Борис, Вика..." value="${esc(state.teamRoster.join(', '))}">
       <label class="field-label" for="in-captain">Капитан</label>
       <input type="text" id="in-captain" placeholder="Одно из имён выше" value="${esc(state.captain)}">
-      <label class="field-label" for="in-timer">Время на обсуждение, секунд</label>
+      </details><label class="field-label" for="in-timer">Время на обсуждение, секунд</label>
       <input type="number" id="in-timer" min="15" max="180" step="5" value="${state.timerDuration}">
       <div class="setup-stack">
-        <button class="btn btn-gold btn-block" id="btn-draw" style="margin-top:20px;">Собрать игру — 13 вопросов</button>
+        <button class="btn btn-gold btn-block" id="btn-draw" style="margin-top:20px;">Начать игру</button>
       </div>
       <div class="pool-stat">В базе ${total} вопросов · сыграно ${state.playedQuestionIds.length} · осталось ${Math.max(0,remaining)}</div>
       ${poolResetsNext ? `<div class="banner">Вопросы почти закончились — эта игра начнёт новый круг (возможны повторы прошлых вопросов)</div>` : ''}
-    </div>
     ${pwa.canInstall ? `<div class="install-row"><button class="btn btn-outline btn-block" id="btn-install">Установить как приложение</button></div>` : ''}
-    ${pwa.showIosTip ? `<div class="ios-tip">На iPhone/iPad: чтобы открыть как приложение — нажмите «Поделиться» в Safari, затем «На экран «Домой»».</div>` : ''}
-    <p class="muted center" style="margin-top:16px;">Классика: «Знатоки» против «Телезрителей», игра до 6 очков.<br>На волчке 13 секторов: 13-й — вопрос из интернета, ещё два (заранее неизвестно каких) — «Блиц» и «Суперблиц».</p>
-  </div>`;
+    ${pwa.showIosTip ? `<div class="ios-tip">На iPhone/iPad: чтобы открыть как приложение — нажмите «Поделиться» в Safari, затем «На экран „Домой“».</div>` : ''}
+    </section></main>`;
 }
 
 function renderScoreboard(){
@@ -3466,7 +3467,7 @@ function renderRound(){
     body = q._kind === 'internet' ? `
     <div class="card flavor-card">
       <div class="from">Вопрос ${q._sender.verb} ${q._sender.name}</div>
-      <div class="city">🌐 через интернет</div>
+      <div class="city">через интернет</div>
     </div>
     <div class="action-bar">
       <button class="btn btn-gold btn-block" id="btn-read-question">Читать вопрос</button>
@@ -3784,8 +3785,8 @@ function setupPWA(){
       description: 'Приложение ведущего для домашней игры «Что? Где? Когда?»',
       display: 'standalone',
       orientation: 'portrait',
-      background_color: '#021413',
-      theme_color: '#021413',
+      background_color: '#050d20',
+      theme_color: '#050d20',
       icons: [
         { src: 'data:image/png;base64,' + ICON_192_B64, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
         { src: 'data:image/png;base64,' + ICON_512_B64, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
