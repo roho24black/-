@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="hz:canvas-width" content="480">
 <title>Что? Где? Когда? — пульт ведущего</title>
-<meta name="theme-color" content="#0a0c09">
+<meta name="theme-color" content="#021413">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
 <link rel="manifest" id="app-manifest-link">
 <style>
   :root{
-    --bg:#0a0c09;
+    --bg:#021413;
     --bg2:#111309;
     --felt-a:#0f2a1c;
     --felt-b:#0a2016;
@@ -232,6 +232,23 @@
   .owl-watermark{ position:fixed; right:-30px; bottom:-30px; width:220px; opacity:.03; pointer-events:none; z-index:0;}
 
   ::selection{ background: rgba(201,162,39,.35); }
+  :root{--bg:#021413;--bg2:#031b18;--card:#072822;--card-2:#103b32;--felt-a:#116849;--felt-b:#043828;--gold:#d9b677;--gold-light:#ffe2a6;--gold-dim:#ad8950;--muted:#bed0c5;--text:#fff8e9}
+  body{background:radial-gradient(ellipse at 50% 20%,#10543e,transparent 65%),linear-gradient(#041e1b,#020e10) fixed;background-attachment:fixed}
+  .wrap{max-width:580px;padding-top:max(18px,env(safe-area-inset-top))}
+  header.top{flex-direction:column;gap:4px;padding:2vh 0 3vh}
+  header.top .owl{width:66px;height:66px;filter:drop-shadow(0 3px 12px #dca85540)}
+  header.top h1{font-size:clamp(26px,7vw,36px);font-weight:400;letter-spacing:.025em}
+  .card,.scoreboard{border:1px solid #c8a26094;border-radius:12px;box-shadow:0 12px 35px #0005,inset 0 0 0 4px #06211c,inset 0 0 0 5px #dcbc7729;padding:22px}
+  .section-title,.round-counter,.answer-label{letter-spacing:.12em!important;text-transform:uppercase;font:500 14px system-ui!important}
+  input[type=text],input[type=number]{background:#031c19;border-radius:6px}
+  .btn{border-radius:8px}.btn-gold{background:linear-gradient(#ffe8b1,#d4ad67);box-shadow:inset 0 1px #fff9,0 5px 16px #0004}
+  .btn-score{background:#0b382e}.score-side .num{font:normal 40px Georgia;color:#ffe7ac!important;font-variant-numeric:tabular-nums}
+  .scoreboard{padding:14px}.wedge-a{fill:#116449}.wedge-b{fill:#0a503c}.wedge{stroke:#d6bd8155;stroke-width:.6}
+  .wheel-num-label{font: bold 10px Georgia;fill:#33251b;stroke:none}
+  .wheel-num-label.b13{fill:#fff0c8;font-size:12px}
+  .wheel-outer{width:min(82vw,370px);height:min(82vw,370px)}
+  .wheel-zone{gap:26px}#btn-spin{min-width:72%}
+  .muted,.pool-stat,.ios-tip{line-height:1.55}.owl-watermark{display:none}
 </style>
 </head>
 <body>
@@ -239,7 +256,7 @@
   <svg viewBox="0 0 100 100" fill="currentColor" style="color:var(--gold)">
     <ellipse cx="50" cy="58" rx="34" ry="38"/>
     <circle cx="34" cy="42" r="14"/><circle cx="66" cy="42" r="14"/>
-    <circle cx="34" cy="42" r="6" fill="#0a0c09"/><circle cx="66" cy="42" r="6" fill="#0a0c09"/>
+    <circle cx="34" cy="42" r="6" fill="#021413"/><circle cx="66" cy="42" r="6" fill="#021413"/>
     <polygon points="50,50 44,62 56,62"/>
   </svg>
 </div>
@@ -954,7 +971,7 @@ const QUESTIONS = [
   "source": "https://en.wikipedia.org/wiki/Museum_of_the_Bible",
   "author": "Алексей Полевой.",
   "tournament": "Открытый всеобщий синхронный чемпионат — 2023/2024. Этап 1",
-  "difficulty": "medium"
+  "difficulty": "easy"
  },
  {
   "id": 52,
@@ -965,7 +982,7 @@ const QUESTIONS = [
   "source": "Духовны Д. Мисс Подземка; https://ru.wikipedia.org/wiki/Прометей; https://ru.wikipedia.org/wiki/Матаришван",
   "author": "Алексей Полевой.",
   "tournament": "Открытый всеобщий синхронный чемпионат — 2023/2024. Этап 1",
-  "difficulty": "medium"
+  "difficulty": "easy"
  },
  {
   "id": 53,
@@ -1020,7 +1037,7 @@ const QUESTIONS = [
   "source": "https://press.fourseasons.com/nevis/trending-now/fun-facts/",
   "author": "Станислав Мереминский (Таллинн)",
   "tournament": "Открытый всеобщий синхронный чемпионат — 2023/2024. Этап 3",
-  "difficulty": "medium"
+  "difficulty": "easy"
  },
  {
   "id": 58,
@@ -1108,7 +1125,7 @@ const QUESTIONS = [
   "source": "Х. Ли. Убить пересмешника; H. Lee. To kill a Mockingbird",
   "author": "Андрей Скиренко (Ростов-на-Дону)",
   "tournament": "Открытый всеобщий синхронный чемпионат — 2023/2024. Этап 5",
-  "difficulty": "medium"
+  "difficulty": "easy"
  },
  {
   "id": 66,
@@ -1163,7 +1180,7 @@ const QUESTIONS = [
   "source": "https://en.wiktionary.org/wiki/at_ten_and_two",
   "author": "Артём Рожков (Ульяновск)",
   "tournament": "Открытый всеобщий синхронный чемпионат — 2023/2024. Этап 6. Тур 1",
-  "difficulty": "medium"
+  "difficulty": "easy"
  },
  {
   "id": 71,
@@ -1174,7 +1191,7 @@ const QUESTIONS = [
   "source": "https://priceonomics.com/how-a-basket-on-wheels-revolutionized-grocery/",
   "author": "Артём Рожков (Ульяновск)",
   "tournament": "Открытый всеобщий синхронный чемпионат — 2023/2024. Этап 6. Тур 1",
-  "difficulty": "medium"
+  "difficulty": "easy"
  },
  {
   "id": 72,
@@ -1262,7 +1279,7 @@ const QUESTIONS = [
   "source": "https://www.bradleyhart.ca/; https://www.goodnewsnetwork.org/bradley-hart-bubble-wrap-art/",
   "author": "Юлия Дидбаридзе",
   "tournament": "Синхронный турнир «Что-то вроде „В конце ноября\"»",
-  "difficulty": "medium"
+  "difficulty": "easy"
  },
  {
   "id": 80,
@@ -1460,7 +1477,7 @@ const QUESTIONS = [
   "source": "",
   "author": "",
   "tournament": "Соловушка. Беседа №4, с Владимиром, Иваном и Максимом",
-  "difficulty": "medium"
+  "difficulty": "easy"
  },
  {
   "id": 98,
@@ -1614,7 +1631,7 @@ const QUESTIONS = [
   "source": "",
   "author": "Никита Ивинский (Санкт-Петербург)",
   "tournament": "Открытый синхронный турнир «Квизобрейн-3»",
-  "difficulty": "medium"
+  "difficulty": "easy"
  },
  {
   "id": 112,
@@ -1636,7 +1653,7 @@ const QUESTIONS = [
   "source": "",
   "author": "Никита Ивинский (Санкт-Петербург)",
   "tournament": "Открытый синхронный турнир «Квизобрейн-3»",
-  "difficulty": "medium"
+  "difficulty": "easy"
  },
  {
   "id": 114,
@@ -1845,7 +1862,7 @@ const QUESTIONS = [
   "source": "",
   "author": "",
   "tournament": "КОТе4ество-2",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 133,
@@ -1889,7 +1906,7 @@ const QUESTIONS = [
   "source": "",
   "author": "",
   "tournament": "КОТе4ество-2",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 137,
@@ -1922,7 +1939,7 @@ const QUESTIONS = [
   "source": "",
   "author": "",
   "tournament": "КОТе4ество-2",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 140,
@@ -1966,7 +1983,7 @@ const QUESTIONS = [
   "source": "А. Мёрдок. Ученик философа; https://goo.gl/rLP5yd",
   "author": "Максим Мерзляков (Воронеж)",
   "tournament": "V Открытый кубок Чёрного моря (Батуми)",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 144,
@@ -1999,7 +2016,7 @@ const QUESTIONS = [
   "source": "Д. Даррелл. Под пологом пьяного леса; https://goo.gl/TrKgpv",
   "author": "Максим Мерзляков (Воронеж)",
   "tournament": "V Открытый кубок Чёрного моря (Батуми)",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 147,
@@ -2043,7 +2060,7 @@ const QUESTIONS = [
   "source": "М. Дефурно. Повседневная жизнь Испании Золотого века; https://goo.gl/8N2Z8L",
   "author": "Максим Мерзляков (Воронеж)",
   "tournament": "V Открытый кубок Чёрного моря (Батуми)",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 151,
@@ -2065,7 +2082,7 @@ const QUESTIONS = [
   "source": "",
   "author": "Михаил Наугольнов (Выборг – Белград)",
   "tournament": "Балканфест (Белград)",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 153,
@@ -2087,7 +2104,7 @@ const QUESTIONS = [
   "source": "",
   "author": "Михаил Наугольнов (Выборг – Белград)",
   "tournament": "Балканфест (Белград)",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 155,
@@ -2109,7 +2126,7 @@ const QUESTIONS = [
   "source": "",
   "author": "Михаил Наугольнов (Выборг – Белград)",
   "tournament": "Балканфест (Белград)",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 157,
@@ -2153,7 +2170,7 @@ const QUESTIONS = [
   "source": "",
   "author": "Серафим Шибанов (Астана)",
   "tournament": "Балканфест (Белград)",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 161,
@@ -2252,7 +2269,7 @@ const QUESTIONS = [
   "source": "Альт М. Чистый вымысел. За что мы любим Японию.",
   "author": "Михаил Малкин",
   "tournament": "Сова бьян — 2024",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 170,
@@ -2274,7 +2291,7 @@ const QUESTIONS = [
   "source": "",
   "author": "Евгений Миротин",
   "tournament": "Octobearfest — 2017",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 172,
@@ -2285,7 +2302,7 @@ const QUESTIONS = [
   "source": "",
   "author": "Денис Рыбачук (Брест)",
   "tournament": "Octobearfest — 2019",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 173,
@@ -2307,7 +2324,7 @@ const QUESTIONS = [
   "source": "Б. Хайнрих. Зима.",
   "author": "Мария Подрядчикова",
   "tournament": "Кнопочки",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 175,
@@ -2329,6 +2346,270 @@ const QUESTIONS = [
   "source": "cybersport.ru",
   "author": "Матвей Гомон",
   "tournament": "Кнопочки",
+  "difficulty": "medium"
+ },
+ {
+  "id": 177,
+  "question": "В театре зрителям раздали программки с пустой строкой напротив имени убийцы. После спектакля там тоже ничего не появилось. Почему актёра всё же указали в программке?",
+  "answer": "Он уже указан под именем другого персонажа.",
+  "comment": "В детективе убийца — один из знакомых зрителю героев. Вторая запись раскрыла бы развязку.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 178,
+  "question": "На фото у всех пловцов на спине над головой видны флажки. Тренер просит считать после них гребки. Что спортсмен должен определить, не переворачиваясь?",
+  "answer": "Расстояние до бортика.",
+  "comment": "Флажки дают ориентир перед поворотом или финишем.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "easy"
+ },
+ {
+  "id": 179,
+  "question": "В каталоге художника у одной работы указаны сразу два размера. Первый зависит от рамы, второй — от того, как далеко от стены стоит лампа. Что составляет вторую часть работы?",
+  "answer": "Тень.",
+  "comment": "При перемещении источника света проекция меняет размер.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "easy"
+ },
+ {
+  "id": 180,
+  "question": "В гардеробе театра два одинаковых пальто. Один зритель безошибочно узнал своё, хотя не трогал карманы и не смотрел на подкладку. Он просто сравнил две цифры. Где они были?",
+  "answer": "На его номерке и на вешалке.",
+  "comment": "Номер связывает вещь с владельцем независимо от внешнего вида.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "easy"
+ },
+ {
+  "id": 181,
+  "question": "На репетиции дирижёр попросил музыкантов перевернуть страницу по очереди, хотя партии у них одинаковые. Чего он хотел избежать в звучании длинной ноты?",
+  "answer": "Одновременной паузы.",
+  "comment": "Пока один переворачивает лист, остальные продолжают играть.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 182,
+  "question": "В гостинице над двумя одинаковыми часами написано «Лондон» и «Токио». Весной сотрудник поправил только одни часы. Какие?",
+  "answer": "Лондонские.",
+  "comment": "В Великобритании переходят на летнее время, в Японии сезонного перевода нет.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "easy"
+ },
+ {
+  "id": 183,
+  "question": "В комнате стоит один стул. На снимке один и тот же человек сидит на нём и стоит у окна. Фотограф не монтировал кадр и не использовал зеркало. Какую настройку он изменил, чтобы модель успела перейти?",
+  "answer": "Увеличил выдержку.",
+  "comment": "За одну длинную экспозицию модель успела замереть в двух местах.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 184,
+  "question": "На витрине часовой мастер написал «Шесть ударов за пять секунд». За сколько секунд те же часы пробьют двенадцать, если промежутки равны? Считайте от первого удара до последнего.",
+  "answer": "За 11 секунд.",
+  "comment": "Между шестью ударами пять промежутков, между двенадцатью — одиннадцать.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 185,
+  "question": "В фильме герой читает письмо. Чтобы зритель заметил дрожь в руках, режиссёр попросил заменить плотный картон. Чем его заменили, сохранив текст и размер листа?",
+  "answer": "Тонкой бумагой.",
+  "comment": "Свободный край гибкого листа заметнее колеблется.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 186,
+  "question": "На полях книги нарисован бегущий человечек. На каждой странице он неподвижен. Какое действие читателя заменяет здесь работу кинопроектора?",
+  "answer": "Быстрое перелистывание страниц.",
+  "comment": "Последовательные рисунки показывают разные фазы шага.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "easy"
+ },
+ {
+  "id": 187,
+  "question": "В шахматном клубе партию отложили. На фотографии видны все фигуры и часы, но для восстановления права на рокировку этого может не хватить. Что могло случиться раньше?",
+  "answer": "Король или ладья уже ходили и вернулись.",
+  "comment": "Первый ход соответствующей фигуры лишает права на рокировку даже после возвращения.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 188,
+  "question": "На стадионе бегуны стартуют с разных отметок и финишируют на одной прямой. Почему на дистанции в один круг спортсмен внешней дорожки получает видимую фору?",
+  "answer": "У него больше радиус поворотов.",
+  "comment": "Смещение старта компенсирует лишнюю длину дуг.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "easy"
+ },
+ {
+  "id": 189,
+  "question": "У переводчика детектива возникла проблема. В оригинале рассказчик говорит «I arrived», а пол рассказчика выясняется лишь в финале. Какое свойство русского глагола мешает перевести фразу буквально?",
+  "answer": "Род в прошедшем времени.",
+  "comment": "«Я приехал» или «я приехала» сразу выдаёт секрет.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 190,
+  "question": "Для спектакля изготовили газету. На первой полосе все буквы напечатаны задом наперёд. Актёр держит газету правильно, и зрители читают заголовок без труда. Через что они видят газету?",
+  "answer": "В зеркале.",
+  "comment": "Отражение возвращает буквам привычный вид.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "easy"
+ },
+ {
+  "id": 191,
+  "question": "В турнире на выбывание участвуют 37 человек. Ничьих и матчей за третье место нет. Организатор сразу заказал 36 протоколов, даже не составляя сетку. Что он посчитал?",
+  "answer": "Число выбывших участников.",
+  "comment": "Каждая встреча исключает одного игрока. Остаётся один победитель.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 192,
+  "question": "Две свечи одинаковой высоты зажгли одновременно. Одна сгорает за четыре часа, другая за шесть. Обе убывают равномерно. Через сколько часов вторая станет вдвое выше первой?",
+  "answer": "Через три часа.",
+  "comment": "Останутся четверть и половина исходной высоты.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "hard"
+ },
+ {
+  "id": 193,
+  "question": "В кафе все столы квадратные, у каждой стороны по одному месту. Для компании из десяти человек официант сдвинул столы в один прямой ряд. Сколько столов хватило, если на стыках сидеть нельзя?",
+  "answer": "Четыре.",
+  "comment": "По четыре места вдоль длинных сторон и два с торцов.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 194,
+  "question": "На карте парка у южного входа север наверху, а у северного — внизу. Посетитель в обоих случаях стоит лицом к парку. Какое удобство даёт такой поворот?",
+  "answer": "Слева на карте оказывается то, что слева от посетителя.",
+  "comment": "Карта ориентирована по направлению взгляда.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 195,
+  "question": "В книжке есть страницы с номерами от 1 до 100. Наборщик утверждает, что для нумерации ему понадобилось столько же девяток, сколько и единиц до страницы 99 включительно. Сколько именно девяток?",
+  "answer": "Двадцать.",
+  "comment": "Десять в разряде единиц и десять в разряде десятков. В числе 99 учитываются обе.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 196,
+  "question": "В музее стоит макет города в масштабе 1 к 100. Гид говорит, что тень от настоящей башни сейчас в сто раз длиннее тени от её модели. Какой источник света позволяет обойтись без настройки угла лампы?",
+  "answer": "Солнце.",
+  "comment": "Под открытым небом лучи практически параллельны, поэтому при одинаковой ориентации масштаб теней сохраняется.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 197,
+  "question": "На круговой трассе один велосипедист проезжает круг за три минуты, другой за четыре. Они стартовали вместе в одном направлении. Сколько кругов успеет проехать первый, когда впервые догонит второго на круг?",
+  "answer": "Четыре.",
+  "comment": "За 12 минут первый проходит четыре круга, второй — три.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 198,
+  "question": "В спектакле актёр выходит с пустой рамой и повторяет каждое движение партнёра. Какую руку он должен поднять в ответ на поднятую правую руку партнёра, если они стоят лицом друг к другу и изображают зеркало?",
+  "answer": "Левую.",
+  "comment": "Для зрителя обе руки должны оказаться с одной стороны рамы.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "easy"
+ },
+ {
+  "id": 199,
+  "question": "Куратор выставки поставил перед картиной с мелкими цветными точками скамью у противоположной стены. Какую работу по замыслу художника должен закончить глаз посетителя?",
+  "answer": "Смешать цвета.",
+  "comment": "На расстоянии отдельные точки зрительно сливаются в новый оттенок.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
+  "difficulty": "medium"
+ },
+ {
+  "id": 200,
+  "question": "В зале 100 закрытых шкафчиков. Первый участник открывает все, второй меняет состояние каждого второго, третий — каждого третьего, и так до сотого. Какое общее свойство у номеров открытых шкафчиков в конце?",
+  "answer": "Это полные квадраты.",
+  "comment": "Делители образуют пары. Только у квадратов один делитель образует пару сам с собой, поэтому переключений нечётное число.",
+  "acceptable": "",
+  "author": "",
+  "source": "",
+  "tournament": "Домашняя серия",
   "difficulty": "hard"
  }
 ];
@@ -2463,7 +2744,18 @@ function drawGame(){
     state.playedQuestionIds = [];
     pool = QUESTIONS.slice();
   }
-  const chosen = shuffle(pool).slice(0, Math.min(12, pool.length));
+  const picks = [];
+  function take(list,n){
+    picks.push(...shuffle(list.filter(q=>!picks.includes(q))).slice(0,n));
+  }
+  for(const [level,count,fresh] of [['easy',4,2],['medium',6,3],['hard',2,1]]){
+    const group=pool.filter(q=>q.difficulty===level);
+    const before=picks.length;
+    take(group.filter(q=>q.id>=177),fresh);
+    take(group,count-(picks.length-before));
+  }
+  take(pool,12-picks.length);
+  const chosen=shuffle(picks);
   const cities = shuffle(CITIES);
   const senders = shuffle(SENDERS);
 
@@ -2819,12 +3111,12 @@ function renderSetup(){
       <label class="field-label" for="in-timer">Время на обсуждение, секунд</label>
       <input type="number" id="in-timer" min="15" max="180" step="5" value="${state.timerDuration}">
       <div class="setup-stack">
-        <button class="btn btn-gold btn-block" id="btn-draw" style="margin-top:20px;">🎲 Собрать игру — 12 вопросов</button>
+        <button class="btn btn-gold btn-block" id="btn-draw" style="margin-top:20px;">Собрать игру — 12 вопросов</button>
       </div>
       <div class="pool-stat">В базе ${total} вопросов · сыграно ${state.playedQuestionIds.length} · осталось ${Math.max(0,remaining)}</div>
       ${poolResetsNext ? `<div class="banner">Вопросы почти закончились — эта игра начнёт новый круг (возможны повторы прошлых вопросов)</div>` : ''}
     </div>
-    ${pwa.canInstall ? `<div class="install-row"><button class="btn btn-outline btn-block" id="btn-install">📲 Установить как приложение</button></div>` : ''}
+    ${pwa.canInstall ? `<div class="install-row"><button class="btn btn-outline btn-block" id="btn-install">Установить как приложение</button></div>` : ''}
     ${pwa.showIosTip ? `<div class="ios-tip">На iPhone/iPad: чтобы открыть как приложение — нажмите «Поделиться» в Safari, затем «На экран «Домой»».</div>` : ''}
     <p class="muted center" style="margin-top:16px;">Классика: «Знатоки» против «Телезрителей», игра до 6 очков или 12 вопросов.<br>На волчке 13 секторов — 13-й дарит бонусный вопрос без риска для счёта.</p>
   </div>`;
@@ -2857,7 +3149,9 @@ function renderWheel(){
     ticks += `<line class="wheel-tick-major" x1="${tx1}" y1="${ty1}" x2="${tx2}" y2="${ty2}"/>`;
 
     const [lx,ly] = polarPoint(cx,cy,rLabel,center);
-    labels += `<text class="wheel-num-label${isBonus?' b13':''}" x="${lx}" y="${ly}">${isBonus?'13':(idx+1)}</text>`;
+    if(isBonus || state.remainingNumbers.includes(idx+1)){
+      labels += `<g transform="translate(${lx} ${ly}) rotate(${center})"><rect x="-13" y="-10" width="26" height="20" rx="1.5" fill="${isBonus?'#842e2a':'#f6e8c9'}" stroke="#bc985c" stroke-width=".6"/><path d="M-13 -10 L0 -1 L13 -10 M-13 10 L-5 0 M13 10 L5 0" fill="none" stroke="#ba975d" stroke-width=".55"/><text class="wheel-num-label${isBonus?' b13':''}" y="3" transform="rotate(${center>90&&center<270?180:0})">${idx+1}</text></g>`;
+    }
   }
   const svg = `
   <svg class="wheel-svg" viewBox="0 0 200 200">
@@ -2886,8 +3180,8 @@ function renderWheel(){
     <g>${labels}</g>
     <circle class="wheel-gloss" cx="100" cy="100" r="${rOuter}"/>
     <g class="wheel-arrow-g" id="wheel-arrow" style="transform:rotate(${state.wheelRotation}deg)">
-      <line class="wheel-arrow-spine" x1="100" y1="20" x2="100" y2="100"/>
-      <path class="wheel-arrow-shape" d="M 100 14 L 109 78 L 100 96 L 91 78 Z"/>
+      <line class="wheel-arrow-spine" x1="100" y1="45" x2="100" y2="100"/>
+      <path class="wheel-arrow-shape" d="M100 41 L105 56 L102 55 L103 115 L97 115 L98 55 L95 56 Z"/>
     </g>
     <circle class="wheel-hub-outer" cx="100" cy="100" r="15"/>
     <circle class="wheel-hub-inner" cx="100" cy="100" r="5.5"/>
@@ -2895,7 +3189,7 @@ function renderWheel(){
   return `
   <div class="wheel-zone">
     <div class="wheel-outer">${svg}</div>
-    <button class="btn btn-gold" id="btn-spin">🎡 Крутить волчок</button>
+    <button class="btn btn-gold" id="btn-spin">Крутить волчок</button>
   </div>`;
 }
 
@@ -2910,7 +3204,7 @@ function renderRound(){
     const b = state.currentBonus;
     body = `
     <div class="card flavor-card">
-      <div class="from" style="color:#ffd76a;">✨ СЕКТОР №13 — бонусный вопрос</div>
+      <div class="from" style="color:#ffd76a;">СЕКТОР №13 — бонусный вопрос</div>
     </div>
     <div class="card" style="margin-top:12px;">
       <div class="question-text">${nl2br(b.question)}</div>
@@ -2922,7 +3216,7 @@ function renderRound(){
     const b = state.currentBonus;
     body = `
     <div class="card flavor-card">
-      <div class="from" style="color:#ffd76a;">✨ СЕКТОР №13</div>
+      <div class="from" style="color:#ffd76a;">СЕКТОР №13</div>
     </div>
     <div class="card answer-block" style="margin-top:12px;">
       <div class="answer-label">Ответ</div>
@@ -2939,7 +3233,7 @@ function renderRound(){
       <div class="city">из города ${q._city}</div>
     </div>
     <div class="action-bar">
-      <button class="btn btn-gold btn-block" id="btn-read-question">📖 Читать вопрос</button>
+      <button class="btn btn-gold btn-block" id="btn-read-question">Читать вопрос</button>
     </div>`;
   } else if(rp === 'question'){
     body = `
@@ -2948,7 +3242,7 @@ function renderRound(){
       <div class="qmeta">Выпал номер ${q._playNumber} на волчке${state.timeDebt>0 ? ` · время сокращено на ${state.timeDebt} сек (минута в кредит)` : ''}</div>
     </div>
     <div class="action-bar">
-      <button class="btn btn-gold btn-block" id="btn-start-timer">⏱ Начать отсчёт — ${currentQuestionDurationSec()} сек</button>
+      <button class="btn btn-gold btn-block" id="btn-start-timer">Начать отсчёт — ${currentQuestionDurationSec()} сек</button>
     </div>`;
   } else if(rp === 'timerRunning' || rp === 'timerPaused'){
     const paused = rp === 'timerPaused';
@@ -2971,7 +3265,7 @@ function renderRound(){
         <button class="btn btn-outline" id="btn-pause-resume">${paused ? '▶ Продолжить' : '⏸ Пауза'}</button>
         <button class="btn btn-outline" id="btn-credit-minute" ${state.remainingNumbers.length===0 ? 'disabled' : ''}>+1 мин в кредит</button>
       </div>
-      <button class="btn btn-gold btn-block" id="btn-early-answer">🔔 Досрочный ответ</button>
+      <button class="btn btn-gold btn-block" id="btn-early-answer">Досрочный ответ</button>
     </div>`;
   } else if(rp === 'bonusMinute' || rp === 'bonusMinutePaused'){
     const paused = rp === 'bonusMinutePaused';
@@ -2979,7 +3273,7 @@ function renderRound(){
     <div class="card">
       <div class="question-text" style="font-size:clamp(15px,4vw,17px); opacity:.85;">${nl2br(q.question)}</div>
     </div>
-    <div class="banner">✨ Дополнительная минута — знатоки уточняют и формулируют ответ</div>
+    <div class="banner">Дополнительная минута — знатоки уточняют и формулируют ответ</div>
     <div class="timer-zone">
       <div class="timer-ring-wrap">
         <svg viewBox="0 0 120 120">
@@ -2991,7 +3285,7 @@ function renderRound(){
     </div>
     <div class="action-bar">
       <button class="btn btn-outline btn-block" id="btn-pause-resume">${paused ? '▶ Продолжить' : '⏸ Пауза'}</button>
-      <button class="btn btn-gold btn-block" id="btn-bonus-minute-done">✅ Ответ готов</button>
+      <button class="btn btn-gold btn-block" id="btn-bonus-minute-done">Ответ готов</button>
     </div>`;
   } else if(rp === 'answer-ready'){
     const readyMsg = state.usedBonusMinute
@@ -3028,7 +3322,7 @@ function renderRound(){
     const last = state.results[state.results.length-1];
     body = `
     <div class="card center">
-      <div class="muted" style="margin-bottom:8px;">Засчитано: ${last.correct ? '✅ Знатокам' : '❌ Телезрителям'}</div>
+      <div class="muted" style="margin-bottom:8px;">Засчитано: ${last.correct ? 'Знатокам' : '❌ Телезрителям'}</div>
       <div class="final-score" style="padding:2px 0;">
         <div class="big">${state.scoreExperts} : ${state.scoreViewers}</div>
       </div>
@@ -3070,7 +3364,7 @@ function renderSummary(){
       <div class="result-list">${rows}</div>
     </div>
     <div class="action-bar">
-      <button class="btn btn-gold btn-block" id="btn-new-game">🎲 Новая игра</button>
+      <button class="btn btn-gold btn-block" id="btn-new-game">Новая игра</button>
       <button class="btn btn-outline btn-block" id="btn-to-setup">Настройки</button>
     </div>
   </div>`;
@@ -3140,8 +3434,8 @@ function setupPWA(){
       description: 'Приложение ведущего для домашней игры «Что? Где? Когда?»',
       display: 'standalone',
       orientation: 'portrait',
-      background_color: '#0a0c09',
-      theme_color: '#0a0c09',
+      background_color: '#021413',
+      theme_color: '#021413',
       icons: [
         { src: 'data:image/png;base64,' + ICON_192_B64, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
         { src: 'data:image/png;base64,' + ICON_512_B64, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -3188,17 +3482,7 @@ async function onInstallClick(){
    ========================================================================= */
 safeLoad();
 setupPWA();
-if(state.phase !== 'setup'){
-  // при обновлении страницы посреди игры - безопаснее вернуться к настройке,
-  // но сохраняем накопленную историю сыгранных вопросов и счётчик волчка
-  const played = state.playedQuestionIds;
-  const playedBonus = state.playedBonusIndexes;
-  const wheel = state.wheelRotation;
-  state = freshState();
-  state.playedQuestionIds = played;
-  state.playedBonusIndexes = playedBonus;
-  state.wheelRotation = wheel;
-}
+if(state.phase==='round' && state.roundPhase==='intro' && !state.questions.length) state.phase='setup';
 render();
 </script>
 </body>
